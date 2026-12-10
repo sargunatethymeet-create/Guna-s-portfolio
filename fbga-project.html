@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<!-- saved from url=(0108)file:///C:/Users/sargu/OneDrive/Desktop/SIT%20INTERN/GUNA%20DEV%20NEW%20PORTFOLIO/fbga-project.html#workflow -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FBGA — Basic Network Traffic Classification using Machine Learning. A GUNA.DEV project showcase.">
+  
+  <link rel="stylesheet" href="./fbga-project_files/style.css">
+  <style id="fbga-page-layout-fix">
+    /* FBGA page alignment only — does not affect the main portfolio */
+    body.project-page main { width: 100%; min-width: 0; }
+    body.project-page .section-wrap {
+      width: min(1160px, calc(100% - 64px));
+      margin-left: auto;
+      margin-right: auto;
+    }
+    body.project-page .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      align-items: center;
+      gap: clamp(24px, 4vw, 48px);
+    }
+    body.project-page .hero-copy,
+    body.project-page .hero-visual,
+    body.project-page .metric,
+    body.project-page .overview-card,
+    body.project-page .workflow-step,
+    body.project-page .analytics-card,
+    body.project-page .demo-panel,
+    body.project-page .tech-item,
+    body.project-page .next-card > div { min-width: 0; }
+    body.project-page .hero-visual,
+    body.project-page .network-art svg { width: 100%; max-width: 100%; }
+    body.project-page .network-art svg { height: auto; display: block; }
+    body.project-page .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    body.project-page .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    body.project-page .workflow {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      gap: 12px;
+    }
+    body.project-page .workflow-step { flex: 1 1 0; }
+    body.project-page .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    body.project-page .tech-stack {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    body.project-page .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    /* Sequential reveal: elements appear in their original page order */
+    body.project-page .reveal {
+      opacity: 1;
+      transform: none;
+    }
+    body.project-page.js-reveal .reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    body.project-page.js-reveal .reveal {
+      transition: opacity .7s ease, transform .7s cubic-bezier(.2,.75,.2,1);
+      transition-delay: var(--reveal-delay, 0ms);
+      will-change: opacity, transform;
+    }
+    body.project-page.js-reveal .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      body.project-page .section-wrap { width: min(760px, calc(100% - 48px)); }
+      body.project-page .hero { grid-template-columns: minmax(0, 1fr); }
+      body.project-page .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body.project-page .metric:nth-child(2) { border-right: 0; }
+      body.project-page .metric:nth-child(3),
+      body.project-page .metric:nth-child(4) { border-top: 1px solid var(--line); }
+      body.project-page .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body.project-page .workflow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body.project-page .flow-arrow { display: none; }
+      body.project-page .tech-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      body.project-page .section-wrap { width: calc(100% - 30px); }
+      body.project-page .topbar { padding-left: 15px; padding-right: 15px; }
+      body.project-page .overview-grid,
+      body.project-page .analytics-grid { grid-template-columns: minmax(0, 1fr); }
+      body.project-page .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      body.project-page .demo-form { grid-template-columns: minmax(0, 1fr); }
+      body.project-page .footer { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body.project-page .reveal,
+      body.project-page.js-reveal .reveal,
+      body.project-page.js-reveal .reveal:not(.is-visible) {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="project-page js-reveal">
+
+  <div class="project-transition" aria-hidden="true">
+    <div class="transition-door transition-door-left"></div>
+    <div class="transition-door transition-door-right"></div>
+    
+  
+  </div>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="file:///C:/Users/sargu/OneDrive/Desktop/SIT%20INTERN/GUNA%20DEV%20NEW%20PORTFOLIO/index.html" aria-label="Back to GUNA.DEV home">
+      
+      <span>GUNA<span class="brand-dot">.</span>DEV</span>
+    </a>
+    <div class="topbar-right">
+      <span class="status-dot"></span>
+      
+   <a class="back-link project-back" href="http://127.0.0.1:5500/index.html#projects">← Back to Projects</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero-copy reveal is-visible" style="--reveal-delay: 0ms;">
+        <p class="eyebrow"><span class="eyebrow-line"></span> MACHINE LEARNING · NETWORK ANALYTICS</p>
+        <h1>FBGA<span class="title-period">.</span><br><span class="gradient-text">Network Traffic</span><br>Classification</h1>
+        <p class="hero-lead">A machine-learning prototype that explores how network traffic records can be grouped into meaningful categories using structured features and a classification model.</p>
+        <div class="hero-tags">
+          <span>Python</span>
+          <span>Scikit-learn</span>
+          <span>Pandas</span>
+          <span>Decision Tree</span>
+        </div>
+        <div class="hero-actions">
+          <a class="primary-btn" href="file:///C:/Users/sargu/OneDrive/Desktop/SIT%20INTERN/GUNA%20DEV%20NEW%20PORTFOLIO/fbga-project.html#overview">Explore Project <span>↘</span></a>
+          <a class="text-btn" href="file:///C:/Users/sargu/OneDrive/Desktop/SIT%20INTERN/GUNA%20DEV%20NEW%20PORTFOLIO/fbga-project.html#workflow">View Workflow <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal is-visible" aria-label="Illustration of network traffic flowing through a machine learning classifier" style="--reveal-delay: 120ms;">
+        <div class="visual-top">
+          <span class="window-dots"><i></i><i></i><i></i></span>
+          <span>FBGA / NETWORK CORE</span>
+          <span class="live-pill"><i></i> DEMO VIEW</span>
+        </div>
+        <div class="network-art">
+          <svg viewBox="0 0 560 350" role="img" aria-label="Decorative network diagram showing connected nodes and traffic packets">
+            <defs>
+              <lineargradient id="wire" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#30d9ff" stop-opacity=".15"></stop>
+                <stop offset=".55" stop-color="#8c7bff" stop-opacity=".8"></stop>
+                <stop offset="1" stop-color="#35e6c3" stop-opacity=".2"></stop>
+              </lineargradient>
+              <radialgradient id="core">
+                <stop offset="0" stop-color="#7e78ff" stop-opacity=".65"></stop>
+                <stop offset="1" stop-color="#7e78ff" stop-opacity="0"></stop>
+              </radialgradient>
+            </defs>
+            <circle cx="282" cy="172" r="125" fill="url(#core)"></circle>
+            <g stroke="url(#wire)" stroke-width="1.5" fill="none">
+              <path d="M60 70 L175 125 L280 70 L390 115 L500 60"></path>
+              <path d="M45 205 L175 125 L220 250 L390 115 L500 245"></path>
+              <path d="M60 70 L110 285 L220 250 L335 300 L500 245"></path>
+              <path d="M280 70 L305 185 L390 115 L420 30"></path>
+              <path d="M175 125 L305 185 L220 250 L390 115"></path>
+              <path d="M110 285 L175 125 L60 70"></path>
+              <path d="M305 185 L500 245 L500 60"></path>
+            </g>
+            <g fill="#101d34" stroke="#5edcf4" stroke-width="2">
+              <circle cx="60" cy="70" r="8"></circle>
+              <circle cx="175" cy="125" r="10"></circle>
+              <circle cx="280" cy="70" r="7"></circle>
+              <circle cx="390" cy="115" r="11"></circle>
+              <circle cx="500" cy="60" r="7"></circle>
+              <circle cx="45" cy="205" r="7"></circle>
+              <circle cx="220" cy="250" r="10"></circle>
+              <circle cx="305" cy="185" r="14"></circle>
+              <circle cx="500" cy="245" r="9"></circle>
+              <circle cx="110" cy="285" r="7"></circle>
+              <circle cx="335" cy="300" r="7"></circle>
+              <circle cx="420" cy="30" r="6"></circle>
+            </g>
+            <g fill="#9b91ff">
+              <circle class="packet packet-a" cx="105" cy="92" r="4"></circle>
+              <circle class="packet packet-b" cx="335" cy="130" r="4"></circle>
+              <circle class="packet packet-c" cx="270" cy="240" r="4"></circle>
+              <circle class="packet packet-d" cx="450" cy="210" r="4"></circle>
+            </g>
+            <g font-size="10" fill="#a8bad4" font-family="monospace">
+              <text x="35" y="48">NODE_01</text>
+              <text x="145" y="105">FLOW_IN</text>
+              <text x="355" y="95">CLASSIFIER</text>
+              <text x="430" y="280">FLOW_OUT</text>
+              <text x="200" y="325">FEATURE MAP</text>
+            </g>
+          </svg>
+          <div class="core-label">
+            <span class="core-icon">✳</span>
+            <b>ML CORE</b>
+            <small>Traffic classifier</small>
+          </div>
+        </div>
+        <div class="visual-footer">
+          <span><b>01</b> Data input</span>
+          <span><b>02</b> Feature analysis</span>
+          <span><b>03</b> Prediction</span>
+        </div>
+      </div>
+      <div class="hero-index">01 <span>/</span> PROJECT FILE</div>
+    </section>
+
+    <section class="metrics section-wrap" aria-label="Project summary">
+      <div class="metric reveal" style="--reveal-delay: 0ms;">
+        <span class="metric-label">PROJECT TYPE</span>
+        <strong>ML Prototype</strong>
+        <small>Learning implementation</small>
+      </div>
+      <div class="metric reveal" style="--reveal-delay: 120ms;">
+        <span class="metric-label">INPUT FEATURES</span>
+        <strong>03</strong>
+        <small>Protocol · Port · Packet size</small>
+      </div>
+      <div class="metric reveal" style="--reveal-delay: 240ms;">
+        <span class="metric-label">DEMO CLASSES</span>
+        <strong>04</strong>
+        <small>Web · Secure Web · DNS · Email</small>
+      </div>
+      <div class="metric reveal" style="--reveal-delay: 360ms;">
+        <span class="metric-label">MODEL</span>
+        <strong>Decision Tree</strong>
+        <small>Supervised classification</small>
+      </div>
+    </section>
+
+    <section class="content-section section-wrap" id="overview">
+      <div class="section-heading reveal" style="--reveal-delay: 0ms;">
+        <p class="eyebrow">01 / OVERVIEW</p>
+        <h2>Turning traffic data<br><span class="gradient-text">into useful signals.</span></h2>
+      </div>
+      <div class="overview-grid">
+        <article class="overview-card reveal" style="--reveal-delay: 120ms;">
+          <div class="card-symbol">⌁</div>
+          <h3>What is FBGA?</h3>
+          <p>FBGA is a student project concept that demonstrates a basic machine-learning workflow for classifying labelled network-traffic examples into broad categories.</p>
+        </article>
+        <article class="overview-card reveal" style="--reveal-delay: 240ms;">
+          <div class="card-symbol">◈</div>
+          <h3>Project objective</h3>
+          <p>Prepare sample data, transform categorical values, train a classifier, evaluate predictions, and present the predicted traffic category in a clear format.</p>
+        </article>
+        <article class="overview-card reveal" style="--reveal-delay: 360ms;">
+          <div class="card-symbol">⟡</div>
+          <h3>Why it matters</h3>
+          <p>Traffic classification is one way to explore network analytics. This prototype is a foundation for learning—not a production security or monitoring tool.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="workflow-section" id="workflow">
+      <div class="section-wrap">
+        <div class="section-heading reveal" style="--reveal-delay: 0ms;">
+          <p class="eyebrow">02 / HOW IT WORKS</p>
+          <h2>From raw records<br><span class="gradient-text">to a prediction.</span></h2>
+          <p class="section-description">A simple machine-learning pipeline with each stage separated for clarity.</p>
+        </div>
+        <div class="workflow">
+          <article class="workflow-step reveal" style="--reveal-delay: 120ms;">
+            <div class="step-number">01</div>
+            <div class="step-icon">▤</div>
+            <h3>Dataset</h3>
+            <p>Read labelled records from a CSV file.</p>
+            <span class="step-caption">INPUT DATA</span>
+          </article>
+          <div class="flow-arrow">⟶</div>
+          <article class="workflow-step reveal" style="--reveal-delay: 240ms;">
+            <div class="step-number">02</div>
+            <div class="step-icon">⌘</div>
+            <h3>Preprocess</h3>
+            <p>Encode protocol and prepare input features.</p>
+            <span class="step-caption">FEATURES</span>
+          </article>
+          <div class="flow-arrow">⟶</div>
+          <article class="workflow-step reveal" style="--reveal-delay: 360ms;">
+            <div class="step-number">03</div>
+            <div class="step-icon">◉</div>
+            <h3>Train model</h3>
+            <p>Fit a Decision Tree to example records.</p>
+            <span class="step-caption">LEARNING</span>
+          </article>
+          <div class="flow-arrow">⟶</div>
+          <article class="workflow-step reveal" style="--reveal-delay: 480ms;">
+            <div class="step-number">04</div>
+            <div class="step-icon">⌁</div>
+            <h3>Predict</h3>
+            <p>Return a predicted category for an input.</p>
+            <span class="step-caption">OUTPUT</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section section-wrap" id="demo">
+      <div class="section-heading reveal" style="--reveal-delay: 0ms;">
+        <p class="eyebrow">03 / INTERACTIVE DEMO</p>
+        <h2>Try a sample<br><span class="gradient-text">traffic prediction.</span></h2>
+        <p class="section-description">This browser demo uses illustrative sample rules to show the intended interface. It does not run the trained Python model or inspect live network traffic.</p>
+      </div>
+      <div class="demo-panel reveal" style="--reveal-delay: 120ms;">
+        <div class="demo-panel-head">
+          <span class="panel-indicator"></span>
+          <span>TRAFFIC INPUT SIMULATOR</span>
+          <span class="panel-tag">FRONT-END DEMO</span>
+        </div>
+        <div class="demo-form">
+          <label>Protocol
+            <select id="protocol">
+              <option value="TCP">TCP</option>
+              <option value="UDP">UDP</option>
+            </select>
+          </label>
+          <label>Port number
+            <input id="port" type="number" value="80" min="1" max="65535">
+          </label>
+          <label>Packet size (bytes)
+            <input id="packetSize" type="number" value="500" min="1">
+          </label>
+          <button id="predictBtn" type="button">Classify sample <span>↗</span></button>
+        </div>
+        <div class="result-area" aria-live="polite">
+          <div class="result-icon">✳</div>
+          <div>
+            <span class="result-label">DEMO OUTPUT</span>
+            <h3 id="resultTitle">Web Traffic</h3>
+            <p id="resultDescription">Illustrative result based on the selected sample inputs.</p>
+          </div>
+          <span class="result-status">SAMPLE</span>
+        </div>
+        <p class="demo-note">Educational illustration only · Not a security verdict · Not connected to live traffic</p>
+      </div>
+    </section>
+
+    <section class="visual-section section-wrap">
+      <div class="section-heading reveal" style="--reveal-delay: 0ms;">
+        <p class="eyebrow">04 / VISUAL ANALYTICS</p>
+        <h2>Designed for clarity.<br><span class="gradient-text">Built to explain.</span></h2>
+      </div>
+      <div class="analytics-grid">
+        <article class="analytics-card reveal" style="--reveal-delay: 120ms;">
+          <div class="analytics-head">
+            <div>
+              <span class="mini-label">SAMPLE DATASET</span>
+              <h3>Traffic class distribution</h3>
+            </div>
+            <span class="chart-badge">12 ROWS</span>
+          </div>
+          <div class="bar-chart" aria-label="Illustrative sample class distribution">
+            <div class="bar-row">
+              <span>Web</span>
+              <div class="bar-track"><i style="--bar:75%"></i></div>
+              <b>3</b>
+            </div>
+            <div class="bar-row">
+              <span>Secure Web</span>
+              <div class="bar-track"><i style="--bar:75%"></i></div>
+              <b>3</b>
+            </div>
+            <div class="bar-row">
+              <span>DNS</span>
+              <div class="bar-track"><i style="--bar:75%"></i></div>
+              <b>3</b>
+            </div>
+            <div class="bar-row">
+              <span>Email</span>
+              <div class="bar-track"><i style="--bar:75%"></i></div>
+              <b>3</b>
+            </div>
+          </div>
+          <p class="chart-note">The included demo dataset is intentionally balanced: three example records per class.</p>
+        </article>
+
+        <article class="analytics-card code-card reveal" style="--reveal-delay: 240ms;">
+          <div class="analytics-head">
+            <div>
+              <span class="mini-label">MODEL LOGIC</span>
+              <h3>Core Python snippet</h3>
+            </div>
+            <span class="chart-badge">SKLEARN</span>
+          </div>
+          <pre><code><span class="code-purple">from</span> sklearn.tree <span class="code-purple">import</span> DecisionTreeClassifier
+
+model = DecisionTreeClassifier(
+    random_state=<span class="code-orange">42</span>
+)
+
+model.fit(X_train, y_train)
+prediction = model.predict(sample)
+
+<span class="code-comment"># Evaluate on held-out test data</span>
+accuracy = accuracy_score(
+    y_test, predictions
+)</code></pre>
+          <p class="chart-note">Short illustration of the training and prediction steps. Full sample code belongs in the project report.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="stack-section section-wrap">
+      <div class="section-heading reveal" style="--reveal-delay: 0ms;">
+        <p class="eyebrow">05 / TECH STACK</p>
+        <h2>The tools behind<br><span class="gradient-text">the prototype.</span></h2>
+      </div>
+      <div class="tech-stack">
+        <div class="tech-item reveal" style="--reveal-delay: 120ms;">
+          <span class="tech-icon python-icon">Py</span>
+          <div><b>Python</b><small>Main programming language</small></div>
+        </div>
+        <div class="tech-item reveal" style="--reveal-delay: 240ms;">
+          <span class="tech-icon pandas-icon">Pd</span>
+          <div><b>Pandas</b><small>Dataset preparation</small></div>
+        </div>
+        <div class="tech-item reveal" style="--reveal-delay: 360ms;">
+          <span class="tech-icon sklearn-icon">ML</span>
+          <div><b>Scikit-learn</b><small>Model training and evaluation</small></div>
+        </div>
+        <div class="tech-item reveal" style="--reveal-delay: 480ms;">
+          <span class="tech-icon tree-icon">⑂</span>
+          <div><b>Decision Tree</b><small>Classification algorithm</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="next-section section-wrap">
+      <div class="next-card reveal" style="--reveal-delay: 0ms;">
+        <div>
+          <p class="eyebrow">NEXT ITERATION</p>
+          <h2>From prototype<br>to a stronger model.</h2>
+          <p>Future work could include a larger labelled dataset, validation, a confusion matrix, per-class precision and recall, and a Python-backed web interface.</p>
+        </div>
+        <div class="next-orbit">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="orbit-core">FB<br><span>GA</span></div>
+          <i class="orbit-node node-a"></i>
+          <i class="orbit-node node-b"></i>
+          <i class="orbit-node node-c"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="disclaimer section-wrap">
+      <span>ⓘ</span>
+      <p><b>Project transparency:</b> This showcase contains a conceptual dashboard and a front-end-only demo. The small hand-created dataset is for learning; its results must not be presented as real-world accuracy or production network detection.</p>
+    </section>
+  </main>
+
+  <footer class="footer section-wrap">
+    <a class="brand" href="file:///C:/Users/sargu/OneDrive/Desktop/SIT%20INTERN/GUNA%20DEV%20NEW%20PORTFOLIO/index.html">
+      <span class="brand-mark">G</span>
+      <span>GUNA<span class="brand-dot">.</span>DEV</span>
+    </a>
+    <span>Designed as part of the developer journey.</span>
+    
+  </footer>
+
+  <script>
+    // FBGA reveal animation: each section appears in DOM order.
+    (() => {
+      const items = Array.from(document.querySelectorAll('body.project-page .reveal'));
+      const reducedMotion = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!items.length || reducedMotion || !('IntersectionObserver' in window)) {
+        items.forEach(item => item.classList.add('is-visible'));
+        return;
+      }
+
+      // Small stagger inside each section, keeping the page sequence intact.
+      const sectionOrder = new Map();
+      items.forEach(item => {
+        const section = item.closest('section') || document.body;
+        const index = sectionOrder.get(section) || 0;
+        item.style.setProperty('--reveal-delay', `${index * 120}ms`);
+        sectionOrder.set(section, index + 1);
+      });
+
+      try {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+        items.forEach(item => observer.observe(item));
+        document.body.classList.add('js-reveal');
+      } catch (error) {
+        document.body.classList.remove('js-reveal');
+        items.forEach(item => item.classList.add('is-visible'));
+      }
+    })();
+
+    // Front-end sample demo only
+    document.getElementById('predictBtn').addEventListener('click', () => {
+      const protocol = document.getElementById('protocol').value;
+      const port = Number(document.getElementById('port').value);
+      const packetSize = Number(document.getElementById('packetSize').value);
+      const title = document.getElementById('resultTitle');
+      const description = document.getElementById('resultDescription');
+
+      if (!Number.isInteger(port) || port < 1 || port > 65535 ||
+          !Number.isFinite(packetSize) || packetSize < 1) {
+        title.textContent = 'Check your inputs';
+        description.textContent = 'Enter a valid port (1–65535) and a positive packet size.';
+        return;
+      }
+
+      let category = 'General / Unknown';
+
+      if (protocol === 'UDP' && port === 53) {
+        category = 'DNS Traffic';
+      } else if (protocol === 'TCP' && port === 443) {
+        category = 'Secure Web Traffic';
+      } else if (protocol === 'TCP' && port === 80) {
+        category = 'Web Traffic';
+      } else if (protocol === 'TCP' && port === 25) {
+        category = 'Email Traffic';
+      }
+
+      title.textContent = category;
+      description.textContent =
+        `Illustrative category for ${protocol} traffic on port ${port} with a ${packetSize}-byte sample. This is not a machine-learning prediction.`;
+    });
+  </script>
+
+  <script>
+    (() => {
+      const body = document.body;
+      const reduced = window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // FBGA page entrance animation
+      if (!reduced) {
+        body.classList.add('project-entering');
+        window.setTimeout(() => {
+          body.classList.remove('project-entering');
+        }, 1750);
+      }
+
+      // Return to the portfolio Projects section
+      document.querySelectorAll('.project-back').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          try {
+            sessionStorage.setItem('gunaSkipIntro', '1');
+            sessionStorage.setItem('gunaReturnToProjects', '1');
+          } catch (error) {}
+
+          const returnUrl = new URL('index.html', window.location.href);
+          returnUrl.hash = 'projects';
+
+          if (reduced) {
+            window.location.assign(returnUrl.href);
+            return;
+          }
+
+          body.classList.remove('project-entering');
+          body.classList.add('project-leaving');
+
+          window.setTimeout(() => {
+            window.location.assign(returnUrl.href);
+          }, 650);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

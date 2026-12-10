@@ -1,0 +1,7668 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --bg: #4b4a3a;
+    --bg-light: #141316;
+    --paper: #c055a5;
+
+    --gold: #C5A15B;
+    --gold-light: #d89f10;
+    --gold-dark: #A47B32;
+
+    --ink: #42b425;
+    --muted: #9c6350;
+
+    --line: rgba(225, 199, 131, 0.25);
+    --shadow: 0 20px 55px rgba(0, 0, 0, 0.4);
+
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; }
+::selection { background: var(--gold); color: white; }
+
+.cursor-glow {
+    position: fixed; z-index: 0; width: 260px; height: 260px;
+    border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(210,177,111,.13), transparent 70%);
+    transform: translate(-50%, -50%); left: -500px; top: -500px;
+}
+.site-header {
+    height: 78px; padding: 0 7%; display: flex; align-items: center;
+    justify-content: space-between; position: sticky; top: 0; z-index: 100;
+    background: rgba(244,237,223,.88); backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+}
+.logo { font-family: var(--serif); font-weight: 700; font-size: 24px; letter-spacing: -1px; }
+.logo span { color: var(--gold); }
+.nav-links { display: flex; align-items: center; gap: 29px; }
+.nav-link { font-size: 12px; color: var(--muted); transition: color .25s; }
+.nav-link:hover, .nav-link.active { color: var(--gold-dark); }
+.nav-contact { border: 1px solid var(--gold); padding: 11px 17px; border-radius: 3px; color: var(--gold-dark); }
+.menu-toggle { display: none; border: 0; background: none; color: var(--ink); font-size: 25px; cursor: pointer; }
+
+.section { padding: 110px 9%; position: relative; }
+.hero { min-height: 690px; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 45px; padding-top: 90px; padding-bottom: 115px; }
+.hero-content { position: relative; z-index: 2; }
+.eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 2.5px; color: var(--gold-dark); margin-bottom: 23px; }
+.status-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #73966a; margin-right: 8px; box-shadow: 0 0 0 4px rgba(115,150,106,.13); }
+.hero-intro { font-size: 12px; letter-spacing: 4px; color: var(--muted); margin-bottom: 10px; }
+.hero h1 { font-family: var(--serif); font-size: clamp(48px, 6.5vw, 84px); line-height: 1.05; letter-spacing: -2.5px; font-weight: 600; }
+.gold-text { color: var(--gold); }
+.hero h2 { margin-top: 22px; font-size: 14px; font-weight: 500; letter-spacing: .3px; }
+.hero-description { max-width: 455px; margin-top: 18px; color: var(--muted); font-size: 13px; line-height: 1.95; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 29px; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 20px; padding: 14px 20px; font-size: 11px; font-weight: 600; letter-spacing: .2px; border-radius: 3px; transition: transform .25s, box-shadow .25s, background .25s; }
+.button:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(126,92,35,.17); }
+.button-gold { background: linear-gradient(135deg, #c5a45c, #a57c2d); color: white; }
+.button-gold span { font-size: 16px; }
+.button-outline { border: 1px solid var(--line); background: rgba(255,250,241,.45); }
+.button-outline:hover { border-color: var(--gold); }
+.hero-note { margin-top: 28px; color: var(--muted); font-size: 10px; letter-spacing: .4px; }
+.hero-note span { color: var(--gold); margin-right: 7px; }
+
+.hero-visual { position: relative; min-height: 455px; display: grid; place-items: center; perspective: 1000px; }
+.profile-frame {
+    width: min(310px, 75%); aspect-ratio: .82; position: relative; z-index: 2;
+    border: 1px solid rgba(177,138,59,.55); padding: 10px;
+    background: linear-gradient(145deg, #fffaf1, #e8d8b7);
+    box-shadow: 22px 25px 0 rgba(177,138,59,.12), var(--shadow);
+    transform: rotate(3deg); transition: transform .5s, box-shadow .5s;
+}
+.profile-frame:hover { transform: rotate(0) translateY(-7px) scale(1.025); box-shadow: 0 25px 65px rgba(124,89,32,.22); }
+.profile-backdrop { position: absolute; inset: 10px; background: linear-gradient(145deg, #d8c49b, #8e7040); }
+.profile-photo { position: relative; width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
+.profile-fallback { display: none; position: absolute; inset: 10px; align-items: center; justify-content: center; font: 70px var(--serif); color: #fff7e7; background: linear-gradient(145deg, #c9ad70, #7b5a27); }
+.photo-label { position: absolute; bottom: 19px; left: 20px; color: white; font-size: 9px; letter-spacing: 2px; text-shadow: 0 2px 5px #0008; }
+.orbit { position: absolute; border: 1px solid rgba(177,138,59,.3); border-radius: 50%; }
+.orbit-one { width: 400px; height: 400px; animation: rotateOrbit 30s linear infinite; }
+.orbit-two { width: 330px; height: 440px; transform: rotate(35deg); border-style: dashed; opacity: .6; animation: rotateOrbit 40s linear infinite reverse; }
+.floating-tag { position: absolute; z-index: 3; background: rgba(255,250,241,.94); border: 1px solid var(--line); padding: 12px 15px; font-size: 9px; letter-spacing: 1px; box-shadow: 0 8px 25px #6f54200e; animation: float 5s ease-in-out infinite; }
+.tag-top { top: 50px; right: -2px; }
+.tag-bottom { bottom: 55px; left: 0; animation-delay: -2.5s; }
+.floating-symbol { position: absolute; color: var(--gold); font-size: 27px; }
+.symbol-one { top: 43px; left: 13%; animation: float 4s ease-in-out infinite; }
+.symbol-two { bottom: 35px; right: 13%; font-size: 35px; animation: float 6s ease-in-out infinite reverse; }
+.hero-index { position: absolute; bottom: -14px; right: 0; font-size: 12px; color: var(--gold-dark); }
+.hero-index span { color: var(--muted); font-size: 9px; letter-spacing: 1px; }
+.scroll-indicator { position: absolute; bottom: 32px; left: 9%; display: flex; gap: 12px; align-items: center; font-size: 9px; letter-spacing: 2px; color: var(--muted); }
+.scroll-indicator span { height: 35px; width: 1px; background: var(--gold); animation: scrollPulse 1.7s ease-in-out infinite; }
+
+.about-section, .skills-section { background: var(--bg-light); }
+.section-heading { margin-bottom: 42px; }
+.section-heading .eyebrow { margin-bottom: 18px; }
+.section-heading h2, .contact-panel h2 { font: 600 clamp(37px, 5vw, 57px)/1.16 var(--serif); letter-spacing: -1.5px; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 75px; align-items: start; }
+.about-copy p { font-size: 13px; line-height: 2; color: var(--muted); margin-bottom: 17px; }
+.about-copy .large-copy { font: 500 24px/1.5 var(--serif); color: var(--ink); margin-bottom: 23px; }
+.text-link { display: inline-flex; gap: 18px; margin-top: 9px; color: var(--gold-dark); font-size: 12px; border-bottom: 1px solid var(--gold-light); padding-bottom: 7px; }
+.about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.stat-card { min-height: 165px; padding: 23px 19px; background: white; border: 1px solid var(--line); transition: transform .3s, box-shadow .3s; }
+.stat-number { display: block; color: var(--gold); font: 30px var(--serif); margin-bottom: 12px; }
+.stat-title { font-size: 12px; font-weight: 700; }
+.stat-card p { margin-top: 9px; font-size: 11px; line-height: 1.7; color: var(--muted); }
+.stat-highlight { background: #eee2c9; }
+
+.education-section { background: var(--bg); }
+.timeline { max-width: 850px; margin-left: 8px; border-left: 1px solid var(--gold-light); }
+.timeline-item { position: relative; padding: 0 0 25px 35px; }
+.timeline-marker { position: absolute; left: -18px; top: 26px; width: 35px; height: 35px; display: grid; place-items: center; border-radius: 50%; background: var(--bg); border: 1px solid var(--gold); color: var(--gold-dark); font-size: 10px; }
+.timeline-card { padding: 27px 30px; background: rgba(255,250,241,.75); border: 1px solid var(--line); transition: transform .3s, box-shadow .3s; }
+.timeline-label, .project-category { font-size: 9px; letter-spacing: 1.8px; color: var(--gold-dark); }
+.timeline-card h3 { font: 500 25px var(--serif); margin: 10px 0; }
+.timeline-card p { font-size: 12px; color: var(--muted); }
+.timeline-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 15px; margin-top: 22px; gap: 15px; font-size: 11px; color: var(--muted); }
+.timeline-bottom strong { font: 600 24px var(--serif); color: var(--gold-dark); }
+
+.section-description { color: var(--muted); font-size: 13px; margin-top: -23px; margin-bottom: 35px; }
+.skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.skill-card { position: relative; padding: 27px 24px; min-height: 220px; background: #fffdf8; border: 1px solid var(--line); transition: border-color .3s, box-shadow .3s; }
+.skill-card:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+.skill-number { position: absolute; top: 19px; right: 20px; color: #b9a47d; font-size: 10px; }
+.skill-icon { display: grid; place-items: center; width: 43px; height: 43px; margin-bottom: 24px; border: 1px solid var(--gold-light); background: #f4ead4; color: var(--gold-dark); font: 20px var(--serif); }
+.skill-card h3 { font: 500 21px var(--serif); }
+.skill-card p { margin-top: 9px; font-size: 11px; line-height: 1.8; color: var(--muted); }
+.skill-tag { display: inline-block; margin-top: 16px; color: var(--gold-dark); font-size: 8px; letter-spacing: 1.4px; }
+
+.projects-section { background: var(--bg); }
+.projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+.project-card { background: var(--bg-light); border: 1px solid var(--line); padding: 12px; transition: box-shadow .3s, border-color .3s; }
+.project-card:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+.project-art { height: 270px; position: relative; overflow: hidden; display: grid; place-items: center; background: #e7dac0; }
+.portfolio-art { background: radial-gradient(circle at 75% 25%, #f7ebd0, transparent 45%), linear-gradient(135deg, #d6c19a, #f3e8d3); }
+.art-window { width: 75%; height: 73%; background: #fffaf1; border: 1px solid #c4aa70; box-shadow: 12px 14px 0 #ad8a4c33; transform: perspective(700px) rotateY(-8deg) rotateX(3deg); transition: transform .5s; }
+.project-card:hover .art-window { transform: perspective(700px) rotateY(0) rotateX(0) translateY(-4px); }
+.art-window-bar { height: 26px; display: flex; gap: 4px; align-items: center; padding: 0 9px; background: #e9dfca; }
+.art-window-bar i { width: 5px; height: 5px; border-radius: 50%; background: #b99a60; }
+.art-window-bar span { margin-left: auto; font-size: 7px; color: var(--muted); }
+.art-window-content { position: relative; padding: 25px 18px; }
+.art-window-content small { display: block; font-size: 7px; letter-spacing: 2px; color: var(--muted); }
+.art-window-content strong { display: block; font: 600 clamp(16px, 2.3vw, 27px) var(--serif); margin-top: 7px; }
+.art-window-content strong span { color: var(--gold); }
+.art-lines { margin-top: 15px; display: grid; gap: 5px; }
+.art-lines i { height: 3px; background: #e2d3b4; width: 80%; }
+.art-lines i:nth-child(2) { width: 55%; }
+.art-lines i:nth-child(3) { width: 68%; }
+.art-orb { position: absolute; width: 45px; height: 45px; border-radius: 50%; right: 14px; bottom: 13px; background: linear-gradient(145deg, #e8d29d, #a47b32); box-shadow: inset -7px -8px 15px #75551e44, 0 7px 16px #ad8a4c55; }
+.art-index { position: absolute; left: 15px; bottom: 13px; font-size: 8px; letter-spacing: 1.5px; color: #826a42; }
+.network-art { background: #e9e0cf; }
+.network-grid { position: absolute; inset: 0; opacity: .4; background-image: linear-gradient(#b59a65 1px, transparent 1px), linear-gradient(90deg, #b59a65 1px, transparent 1px); background-size: 25px 25px; }
+.network-node { position: absolute; z-index: 2; padding: 13px 15px; background: #fff8e9; border: 1px solid #b99a5c; box-shadow: 4px 6px 0 #b99a5c33; color: #775a27; font-size: 9px; letter-spacing: 1px; }
+.node-a { top: 23%; left: 13%; }
+.node-b { top: 22%; right: 15%; background: #d5bc83; color: #493718; }
+.node-c { bottom: 25%; left: 15%; }
+.node-d { bottom: 24%; right: 13%; }
+.network-line { position: absolute; height: 1px; background: #a78239; transform-origin: left; }
+.line-a { width: 42%; left: 29%; top: 33%; transform: rotate(2deg); }
+.line-b { width: 39%; left: 30%; top: 38%; transform: rotate(40deg); }
+.line-c { width: 40%; left: 32%; bottom: 33%; transform: rotate(-37deg); }
+.project-info { display: flex; justify-content: space-between; align-items: center; margin: 21px 8px 0; }
+.project-info h3 { font: 500 25px var(--serif); margin-top: 7px; }
+.project-arrow { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid var(--line); border-radius: 50%; color: var(--gold-dark); transition: background .3s, color .3s; }
+.project-card:hover .project-arrow { background: var(--gold); color: white; }
+.project-card > p { margin: 14px 8px; color: var(--muted); font-size: 11px; line-height: 1.9; }
+.project-tags { display: flex; gap: 7px; flex-wrap: wrap; margin: 15px 8px 17px; }
+.project-tags span { border: 1px solid var(--line); padding: 6px 9px; font-size: 9px; color: var(--gold-dark); }
+.project-note { display: block; margin: 0 8px 12px; color: var(--muted); font-size: 8px; letter-spacing: 1.5px; }
+
+.quote-section { text-align: center; position: relative; overflow: hidden; padding: 95px 20px; background: #e9ddc5; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.quote-decoration { position: absolute; top: 0; left: 8%; font: 230px/.9 var(--serif); color: rgba(177,138,59,.12); }
+.quote-section .eyebrow { margin-bottom: 25px; }
+.quote-text { position: relative; font: 500 clamp(28px, 4.4vw, 48px)/1.45 var(--serif); }
+.quote-caption { display: inline-block; margin-top: 24px; font-size: 9px; letter-spacing: 3px; color: var(--muted); }
+
+.contact-section { padding-top: 100px; padding-bottom: 100px; background: var(--bg-light); }
+.contact-panel { position: relative; overflow: hidden; padding: 75px 8%; background: #eee3cf; border: 1px solid var(--gold-light); }
+.contact-panel h2 { position: relative; z-index: 1; }
+.contact-copy { position: relative; z-index: 1; max-width: 420px; margin: 20px 0 27px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+.contact-panel .button, .contact-email { position: relative; z-index: 1; }
+.contact-email { margin-top: 20px; font-size: 11px; color: var(--gold-dark); }
+.contact-decoration { position: absolute; border-radius: 50%; border: 1px solid rgba(177,138,59,.35); }
+.decoration-one { width: 370px; height: 370px; right: -50px; top: -130px; }
+.decoration-two { width: 280px; height: 280px; right: -4px; top: -85px; border-style: dashed; animation: rotateOrbit 40s linear infinite; }
+
+.site-footer { display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; padding: 27px 7%; border-top: 1px solid var(--line); background: var(--bg); }
+.site-footer p { color: var(--muted); font-size: 10px; text-align: center; }
+.back-top { font-size: 9px; letter-spacing: 1px; color: var(--gold-dark); }
+.site-footer small { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: 9px; margin-top: 4px; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.tilt-card { transform-style: preserve-3d; }
+@keyframes float { 0%,100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@keyframes rotateOrbit { to { rotate: 360deg; } }
+@keyframes scrollPulse { 0%,100% { transform: scaleY(.55); transform-origin: top; opacity: .5; } 50% { transform: scaleY(1); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    .reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 900px) {
+    .site-header { padding: 0 5%; }
+    .nav-links { gap: 16px; }
+    .nav-link { font-size: 11px; }
+    .section { padding: 85px 6%; }
+    .hero { gap: 15px; }
+    .hero-visual { min-height: 400px; }
+    .orbit-one { width: 320px; height: 320px; }
+    .orbit-two { width: 280px; height: 360px; }
+    .about-grid { gap: 35px; }
+    .skill-card { padding: 23px 18px; }
+}
+@media (max-width: 680px) {
+    .site-header { height: 68px; }
+    .logo { font-size: 22px; }
+    .menu-toggle { display: block; }
+    .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 20px 6% 24px; background: var(--bg-light); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; box-shadow: 0 15px 25px #4936170d; }
+    .nav-links.open { display: flex; }
+    .nav-link { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+    .nav-contact { margin-top: 12px; text-align: center; padding: 13px; }
+    .hero { display: flex; flex-direction: column; align-items: stretch; padding-top: 65px; padding-bottom: 90px; gap: 25px; }
+    .hero h1 { font-size: clamp(47px, 13vw, 72px); }
+    .hero h2 { font-size: 12px; }
+    .hero-visual { min-height: 390px; margin-top: 5px; }
+    .profile-frame { width: min(265px, 68%); }
+    .orbit-one { width: 300px; height: 300px; }
+    .orbit-two { width: 245px; height: 340px; }
+    .tag-top { right: 0; top: 40px; }
+    .tag-bottom { left: 0; bottom: 40px; }
+    .scroll-indicator { bottom: 20px; left: 6%; }
+    .section { padding: 75px 6%; }
+    .section-heading h2, .contact-panel h2 { font-size: 39px; }
+    .about-grid { grid-template-columns: 1fr; gap: 35px; }
+    .about-stats { gap: 10px; }
+    .stat-card { min-height: 145px; padding: 18px 15px; }
+    .timeline-item { padding-left: 25px; }
+    .timeline-card { padding: 23px 18px; }
+    .timeline-card h3 { font-size: 22px; }
+    .timeline-bottom { align-items: flex-start; }
+    .timeline-bottom span { max-width: 70%; line-height: 1.6; }
+    .skills-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .skill-card { padding: 20px 15px; min-height: 215px; }
+    .skill-card h3 { font-size: 19px; }
+    .skill-card p { font-size: 10px; }
+    .projects-grid { grid-template-columns: 1fr; gap: 20px; }
+    .project-art { height: 245px; }
+    .section-description { margin-top: -18px; line-height: 1.8; }
+    .quote-section { padding: 75px 6%; }
+    .contact-panel { padding: 55px 25px; }
+    .contact-decoration { opacity: .55; }
+    .site-footer { grid-template-columns: 1fr 1fr; padding: 25px 6%; }
+    .site-footer p { grid-column: 1 / -1; grid-row: 2; text-align: left; }
+    .back-top { justify-self: end; }
+}
+@media (max-width: 360px) {
+    .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .skill-card { min-height: 185px; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .button { justify-content: space-between; }
+    .floating-tag { font-size: 8px; padding: 10px; }
+}
+
+/* ===== BRIGHT & SHARP TEXT ===== */
+
+body {
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* Main headings */
+h1 {
+    font-size: clamp(42px, 5.5vw, 68px);
+    color: #FFF8EB;
+    font-weight: 700;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.15);
+    letter-spacing: 0.3px;
+}
+
+h2 {
+    font-size: clamp(32px, 4vw, 46px);
+    color: #FFF4DF;
+    font-weight: 700;
+}
+
+/* Paragraphs */
+p {
+    font-size: 17px;
+    color: #F2E3D8;
+    line-height: 1.8;
+}
+
+/* Gold highlights */
+span,
+.highlight,
+.accent {
+    color: #F0CD78;
+}
+
+/* Navigation letters */
+nav a {
+    font-size: 16px;
+    font-weight: 600;
+    color: #FFF4E5;
+}
+
+/* Card headings */
+h3 {
+    font-size: 22px;
+    color: #F4D58B;
+    font-weight: 700;
+}
+
+/* Prevent blurry text caused by excessive effects */
+h1,
+h2,
+h3,
+p,
+nav a {
+    filter: none;
+}
+
+/* ===== BIGGER & CLEARER FONTS ===== */
+
+body {
+    font-size: 18px;
+}
+
+/* Main title */
+h1 {
+    font-size: clamp(48px, 6vw, 76px);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Section titles */
+h2 {
+    font-size: clamp(36px, 4.5vw, 52px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+/* Card titles */
+h3 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+/* Paragraphs and descriptions */
+p {
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* Navigation links */
+nav a {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Buttons */
+button,
+.btn {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+/* Skills and project text */
+.skill-card,
+.project-card {
+    font-size: 18px;
+}
+
+/* FORCE BIGGER AND BRIGHTER TEXT */
+
+html {
+    font-size: 18px !important;
+}
+
+body,
+body p,
+body li,
+body label {
+    font-size: 19px !important;
+    color: #FFF4E5 !important;
+    line-height: 1.8 !important;
+}
+
+body h1 {
+    font-size:  clamp(48px, 6vw, 76px) !important;
+    color: #FFE8AD !important;
+}
+
+body h2 {
+    font-size: clamp(36px, 4.5vw, 54px) !important;
+    color: #FFE8AD !important;
+}
+
+body h3 {
+    font-size: 26px !important;
+    color: #F0CD78 !important;
+}
+
+body nav a {
+    font-size: 18px !important;
+    color: #FFF4E5 !important;
+}
+
+/* ===== INCREASE TEXT INSIDE ALL BOXES ===== */
+
+/* Education, skills, projects and contact cards */
+.skill-card,
+.project-card,
+.stat-card,
+.education-card,
+.contact-card,
+.info-card,
+.card {
+    font-size: 20px !important;
+}
+
+/* Box headings */
+.skill-card h3,
+.project-card h3,
+.stat-card h3,
+.education-card h3,
+.contact-card h3,
+.info-card h3,
+.card h3 {
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    color: #F0CD78 !important;
+}
+
+/* Box paragraphs and descriptions */
+.skill-card p,
+.project-card p,
+.stat-card p,
+.education-card p,
+.contact-card p,
+.info-card p,
+.card p {
+    font-size: 18px !important;
+    line-height: 1.8 !important;
+    color: #FFF4E5 !important;
+}
+
+/* Box labels and small text */
+.skill-card span,
+.project-card span,
+.stat-card span,
+.education-card span,
+.contact-card span,
+.info-card span,
+.card span {
+    font-size: 17px !important;
+}
+
+/* List text inside boxes */
+.skill-card li,
+.project-card li,
+.education-card li,
+.contact-card li {
+    font-size: 18px !important;
+    line-height: 1.8 !important;
+}
+
+/* ===== FRONT PAGE TEXT SIZE FIX ===== */
+
+/* Main heading */
+.hero h1,
+.hero-title,
+.hero-content h1 {
+    font-size: clamp(48px, 6vw, 76px) !important;
+    line-height: 1.2 !important;
+    font-weight: 700 !important;
+}
+
+/* Small text below the quote / heading */
+.hero-content > p,
+.hero p:not(.quote),
+.hero-description,
+.hero-subtitle {
+    font-size: 20px !important;
+    line-height: 1.9 !important;
+}
+
+/* Supporting words and intro details */
+.hero-content small,
+.hero-content li,
+.hero-content .description,
+.hero-content .intro-text {
+    font-size: 19px !important;
+    line-height: 1.8 !important;
+}
+
+/* Buttons on front page */
+.hero-content button,
+.hero-content .btn,
+.hero-content a {
+    font-size: 18px !important;
+}
+
+/* Keep quotes at their current size */
+.hero .quote,
+.hero-content .quote {
+    font-size: inherit;
+}
+
+/* Learning quote - front page */
+.hero .quote,
+.hero-content .quote,
+.hero p {
+    font-size: 22px !important;
+    line-height: 1.8 !important;
+}
+
+/* Scroll text and scroll indicator */
+.scroll,
+.scroll-indicator,
+.scroll-text,
+.scroll-down,
+.scroll-hint {
+    font-size: 17px !important;
+    font-weight: 600 !important;
+    color: #F0CD78 !important;
+    letter-spacing: 2px !important;
+}
+
+/* Scroll icon */
+.scroll svg,
+.scroll-indicator svg,
+.scroll-down svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+
+/* HOME PAGE - REDUCE EXCESS SPACING */
+
+.hero-content {
+    gap: 12px !important;
+}
+
+.hero-content h1,
+.hero h1,
+.hero-title {
+    letter-spacing: -0.8px !important;
+    line-height: 1.15 !important;
+    margin-bottom: 10px !important;
+}
+
+.hero-content p,
+.hero p {
+    letter-spacing: 0 !important;
+    line-height: 1.6 !important;
+    margin-top: 6px !important;
+    margin-bottom: 8px !important;
+}
+
+/* Reduce spacing between home page elements */
+.hero-content > * {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+/* Keep the quote compact */
+.hero-content .quote,
+.hero .quote,
+.hero-tagline {
+    line-height: 1.5 !important;
+    letter-spacing: 0 !important;
+}
+
+/* Profile picture floating tags - black text */
+.evaluating,
+.creative-mindset,
+.profile-tag,
+.floating-tag {
+    color: #000000 !important;
+}
+
+/* Profile picture tags - bigger and darker text */
+.evaluating,
+.creative-mindset,
+.profile-tag,
+.floating-tag {
+    color: #000000 !important;
+    font-size: 12px !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.5px !important;
+    text-shadow: none !important;
+}
+
+/* ===== LITTLE ABOUT ME - LUXURY GOLD TEXT ===== */
+
+.about-card,
+.about-box,
+.about-grid .card,
+.about-grid > div {
+    color: #D6B15E !important;
+}
+
+/* Box headings */
+.about-card h3,
+.about-box h3,
+.about-grid h3,
+.about-card h4,
+.about-box h4 {
+    color: #E5C574 !important;
+    font-weight: 700 !important;
+}
+
+/* Box descriptions and paragraphs */
+.about-card p,
+.about-box p,
+.about-grid p {
+    color: #D6B15E !important;
+}
+
+/* Numbers, labels and highlighted text */
+.about-card span,
+.about-box span,
+.about-grid span,
+.about-card strong,
+.about-box strong {
+    color: #E5C574 !important;
+}
+
+/* Little About Me - Dark Luxury Gold */
+
+.about-card,
+.about-box,
+.about-grid .card,
+.about-grid > div {
+    color: #A47B2C !important;
+}
+
+.about-card h3,
+.about-box h3,
+.about-grid h3,
+.about-card h4,
+.about-box h4 {
+    color: #B58A35 !important;
+    font-weight: 800 !important;
+}
+
+.about-card p,
+.about-box p,
+.about-grid p {
+    color: #A47B2C !important;
+    font-weight: 600 !important;
+}
+
+.about-card span,
+.about-box span,
+.about-grid span,
+.about-card strong,
+.about-box strong {
+    color: #B58A35 !important;
+    font-weight: 700 !important;
+}
+
+/* ===== NAVBAR - BRIGHT DARK COFFEE TEXT ===== */
+
+/* GUNA.DEV logo */
+.logo,
+.nav-logo,
+.navbar-brand,
+header .logo {
+    color: #5A351D !important;
+    font-weight: 900 !important;
+    text-shadow: 0 0 1px rgba(90, 53, 29, 0.25);
+}
+
+/* Home, About, Education, Skills, Projects, Contact */
+nav a,
+.nav-links a,
+.navbar a,
+header nav a {
+    color: #603B25 !important;
+    font-weight: 800 !important;
+    opacity: 1 !important;
+    text-shadow: 0 0 1px rgba(96, 59, 37, 0.2);
+    transition: color 0.3s ease;
+}
+
+/* Hover effect */
+nav a:hover,
+.nav-links a:hover,
+.navbar a:hover,
+header nav a:hover {
+    color: #A66B32 !important;
+}
+
+/* Active navigation link */
+nav a.active,
+.nav-links a.active,
+.navbar a.active {
+    color: #8B572A !important;
+    font-weight: 900 !important;
+}
+
+/* Navbar letters - jump up and return */
+nav a,
+.nav-links a,
+.navbar a,
+header nav a {
+    display: inline-block;
+    position: relative;
+}
+
+/* Jump when touched */
+nav a:hover,
+.nav-links a:hover,
+.navbar a:hover,
+header nav a:hover {
+    animation: letterJump 0.6s ease;
+}
+
+@keyframes letterJump {
+    0%   { transform: translateY(0); }
+    35%  { transform: translateY(-10px); }
+    65%  { transform: translateY(2px); }
+    82%  { transform: translateY(-3px); }
+    100% { transform: translateY(0); }
+}
+/* =================================
+   GUNA.DEV WALKING HUMAN
+   ================================= */
+
+.walking-human {
+    position: absolute;
+    left: 3%;
+    bottom: 18px;
+
+    width: 52px;
+    height: 88px;
+
+    z-index: 20;
+    pointer-events: none;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateX(-50%);
+
+    transition:
+        left 0.18s linear,
+        opacity 0.25s ease,
+        visibility 0.25s ease;
+}
+
+.walking-human.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.walking-human svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Human appearance */
+
+.human-head {
+    fill: #25201b;
+}
+
+.human-body,
+.human-arm,
+.human-leg,
+.human-shoe {
+    fill: none;
+    stroke: #25201b;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Walking movement */
+
+.walking-human.is-walking .leg-left {
+    animation: humanLegLeft 0.35s ease-in-out infinite alternate;
+    transform-origin: 30px 55px;
+}
+
+.walking-human.is-walking .leg-right {
+    animation: humanLegRight 0.35s ease-in-out infinite alternate;
+    transform-origin: 30px 55px;
+}
+
+.walking-human.is-walking .arm-left {
+    animation: humanArmLeft 0.35s ease-in-out infinite alternate;
+    transform-origin: 30px 31px;
+}
+
+.walking-human.is-walking .arm-right {
+    animation: humanArmRight 0.35s ease-in-out infinite alternate;
+    transform-origin: 30px 31px;
+}
+
+@keyframes humanLegLeft {
+    from { transform: rotate(-18deg); }
+    to   { transform: rotate(18deg); }
+}
+
+@keyframes humanLegRight {
+    from { transform: rotate(18deg); }
+    to   { transform: rotate(-18deg); }
+}
+
+@keyframes humanArmLeft {
+    from { transform: rotate(15deg); }
+    to   { transform: rotate(-15deg); }
+}
+
+@keyframes humanArmRight {
+    from { transform: rotate(-15deg); }
+    to   { transform: rotate(15deg); }
+}
+
+/* Smaller screens */
+
+@media (max-width: 600px) {
+    .walking-human {
+        width: 40px;
+        height: 70px;
+        bottom: 10px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .walking-human.is-walking .leg-left,
+    .walking-human.is-walking .leg-right,
+    .walking-human.is-walking .arm-left,
+    .walking-human.is-walking .arm-right {
+        animation: none;
+    }
+}
+
+/* ===== LUXURY GOLD EDUCATION SECTION ===== */
+
+.education-section .gold-text {
+    color: #ffd875;
+    text-shadow:
+        0 0 8px rgba(255, 190, 65, 0.65),
+        0 0 22px rgba(255, 170, 30, 0.35);
+}
+
+.education-section .eyebrow {
+    color: #ffd875;
+    text-shadow: 0 0 10px rgba(255, 190, 65, 0.5);
+}
+
+.education-section .timeline-card {
+    background: linear-gradient(
+        145deg,
+        rgba(35, 27, 14, 0.96),
+        rgba(12, 12, 14, 0.98)
+    );
+
+    border: 1px solid rgba(255, 195, 75, 0.75);
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 12px rgba(255, 190, 65, 0.12),
+        inset 0 0 18px rgba(255, 190, 65, 0.04);
+
+    transition:
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+.education-section .timeline-card:hover {
+    border-color: #ffdc82;
+
+    background: linear-gradient(
+        145deg,
+        rgba(48, 36, 17, 0.98),
+        rgba(15, 13, 12, 0.99)
+    );
+
+    box-shadow:
+        0 0 18px rgba(255, 190, 65, 0.28),
+        0 0 35px rgba(255, 170, 30, 0.12),
+        inset 0 0 20px rgba(255, 190, 65, 0.06);
+}
+
+.education-section .timeline-card h3,
+.education-section .timeline-card strong {
+    color: #ffda79;
+    text-shadow:
+        0 0 7px rgba(255, 190, 65, 0.4),
+        0 0 15px rgba(255, 170, 30, 0.18);
+}
+
+.education-section .timeline-card .timeline-label {
+    color: #ffe5a3;
+    border-color: rgba(255, 202, 92, 0.7);
+}
+
+.education-section .timeline-marker {
+    color: #ffe5a3;
+    border-color: #eeb94e;
+    box-shadow: 0 0 12px rgba(255, 190, 65, 0.25);
+}
+
+.education-section .timeline-bottom {
+    border-top-color: rgba(255, 195, 75, 0.35);
+}
+
+.education-section .timeline-bottom span,
+.education-section .timeline-card p {
+    color: #e6dfd0;
+}
+.education-section {
+    position: relative;
+    background:
+        linear-gradient(
+            rgba(10, 10, 16, 0.72),
+            rgba(10, 10, 16, 0.86)
+        ),
+        url("education-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+/* ===== LUXURY GOLD EDUCATION SECTION ===== */
+
+.education-section .gold-text {
+    color: #ffd875;
+    text-shadow:
+        0 0 8px rgba(255, 190, 65, 0.65),
+        0 0 22px rgba(255, 170, 30, 0.35);
+}
+
+.education-section .eyebrow {
+    color: #ffd875;
+    text-shadow: 0 0 10px rgba(255, 190, 65, 0.5);
+}
+
+.education-section .timeline-card {
+    background: linear-gradient(
+        145deg,
+        rgba(35, 27, 14, 0.96),
+        rgba(12, 12, 14, 0.98)
+    );
+
+    border: 1px solid rgba(255, 195, 75, 0.75);
+    border-radius: 14px;
+
+    box-shadow:
+        0 0 12px rgba(255, 190, 65, 0.12),
+        inset 0 0 18px rgba(255, 190, 65, 0.04);
+
+    transition:
+        border-color 0.35s ease,
+        box-shadow 0.35s ease,
+        background 0.35s ease;
+}
+
+.education-section .timeline-card:hover {
+    border-color: #ffdc82;
+
+    background: linear-gradient(
+        145deg,
+        rgba(48, 36, 17, 0.98),
+        rgba(15, 13, 12, 0.99)
+    );
+
+    box-shadow:
+        0 0 18px rgba(255, 190, 65, 0.28),
+        0 0 35px rgba(255, 170, 30, 0.12),
+        inset 0 0 20px rgba(255, 190, 65, 0.06);
+}
+
+.education-section .timeline-card h3,
+.education-section .timeline-card strong {
+    color: #ffda79;
+    text-shadow:
+        0 0 7px rgba(255, 190, 65, 0.4),
+        0 0 15px rgba(255, 170, 30, 0.18);
+}
+
+.education-section .timeline-card .timeline-label {
+    color: #ffe5a3;
+    border-color: rgba(255, 202, 92, 0.7);
+}
+
+.education-section .timeline-marker {
+    color: #ffe5a3;
+    border-color: #eeb94e;
+    box-shadow: 0 0 12px rgba(255, 190, 65, 0.25);
+}
+
+.education-section .timeline-bottom {
+    border-top-color: rgba(255, 195, 75, 0.35);
+}
+
+.education-section .timeline-bottom span,
+.education-section .timeline-card p {
+    color: #e6dfd0;
+}
+
+/* ===== EDUCATION: PREMIUM STUDY BACKGROUND ===== */
+
+.education-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background-color: #100e0b;
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(10, 10, 14, 0.48),
+            rgba(10, 10, 14, 0.68)
+        ),
+        url("education-bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+/* Keep all education content above the background */
+.education-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Gold heading */
+.education-section .section-heading h2 {
+    color: #fff4df;
+}
+
+.education-section .section-heading .gold-text {
+    color: #ffd875;
+    text-shadow: 0 0 18px rgba(255, 190, 65, 0.35);
+}
+
+/* Education cards */
+.education-section .timeline-card {
+    background: rgba(13, 12, 11, 0.88);
+    border: 1px solid rgba(255, 202, 92, 0.75);
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.32),
+        0 0 15px rgba(255, 190, 65, 0.10);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+.education-section .timeline-card:hover {
+    border-color: #ffe3a0;
+    box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.42),
+        0 0 24px rgba(255, 190, 65, 0.22);
+}
+
+.education-section .timeline-card h3,
+.education-section .timeline-card strong {
+    color: #ffda79;
+}
+
+.education-section .timeline-card p,
+.education-section .timeline-bottom span {
+    color: #f2e8d6;
+}
+
+.education-section .timeline-label {
+    color: #ffe5a3;
+}
+
+.education-section .timeline-marker {
+    background: #17120b;
+    color: #ffe5a3;
+    border-color: #eeb94e;
+    box-shadow: 0 0 14px rgba(255, 190, 65, 0.25);
+}
+
+/* Mobile compatibility */
+@media (max-width: 680px) {
+    .education-section {
+        background-position: center;
+        background-attachment: scroll;
+    }
+}
+/* =========================================
+   GUNA.DEV - MOUSE FOLLOWING GOLD TIMELINE
+========================================= */
+
+.education-section .timeline {
+    position: relative;
+    isolation: isolate;
+}
+
+/* Keep education cards above the glowing track */
+.education-section .timeline-item {
+    position: relative;
+    z-index: 1;
+}
+
+/* Replace the numbers with glowing gold markers */
+.education-section .timeline-marker {
+    position: relative;
+    z-index: 3;
+
+    font-size: 0;
+    color: transparent;
+
+    background: #17120b;
+    border: 2px solid #e8b94f;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 10px rgba(255, 190, 65, 0.35),
+        inset 0 0 8px rgba(255, 190, 65, 0.12);
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* SVG track follows the existing marker positions */
+.education-section .gold-timeline-svg {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+/* Permanent subtle golden rail */
+.education-section .gold-track-base {
+    fill: none;
+    stroke: rgba(218, 165, 60, 0.28);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Bright golden light trail */
+.education-section .gold-track-light {
+    fill: none;
+    stroke: #ffc94f;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter:
+        drop-shadow(0 0 3px #ffd875)
+        drop-shadow(0 0 8px rgba(255, 190, 50, 0.95));
+}
+
+/* Moving golden light */
+.education-section .gold-track-orb {
+    fill: #fff8d9;
+
+    stroke: #ffc94f;
+    stroke-width: 2;
+
+    filter:
+        drop-shadow(0 0 4px #fff0a3)
+        drop-shadow(0 0 10px #ffc94f)
+        drop-shadow(0 0 20px rgba(255, 174, 25, 0.9));
+}
+
+/* Brighten the marker when the light reaches it */
+.education-section .timeline-marker.gold-active {
+    border-color: #fff0a3;
+
+    box-shadow:
+        0 0 10px #ffc94f,
+        0 0 24px rgba(255, 190, 50, 0.8),
+        inset 0 0 10px rgba(255, 220, 130, 0.25);
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .education-section .timeline-marker {
+        transition: none;
+    }
+}
+
+/* GUNA.DEV - GOLDEN LIGHT ON EXISTING EDUCATION LINE */
+
+.education-section .timeline {
+    position: relative;
+    zoom: 1;
+}
+
+/* Keep the existing timeline and markers */
+.education-section .timeline-marker {
+    font-size: 0;
+    color: transparent;
+}
+
+/* Golden light overlay on the existing timeline line */
+.education-section .timeline {
+    --gold-progress: 0%;
+}
+/* =========================================
+   GUNA.DEV — LUXURY GOLD EDUCATION SECTION
+========================================= */
+
+.education-section {
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            rgba(9, 8, 7, 0.80),
+            rgba(9, 8, 7, 0.88)
+        ),
+        url("education-bg.jpg") center / cover no-repeat;
+    color: #fff1c7;
+}
+
+.education-section .section-heading h2 {
+    color: #fff0c5;
+}
+
+.education-section .gold-text {
+    color: #e9bd62;
+}
+
+/* Two-column layout */
+.education-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.88fr);
+    gap: 30px;
+    align-items: stretch;
+}
+
+/* Existing timeline border — glow follows this border */
+.education-section .timeline {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-left: 25px;
+    border-left: 2px solid transparent;
+
+    border-image: linear-gradient(
+        to bottom,
+        #ffe8a0 0%,
+        #e8b84f var(--gold-progress, 0%),
+        rgba(197, 161, 91, 0.28) var(--gold-progress, 0%),
+        rgba(197, 161, 91, 0.28) 100%
+    ) 1;
+
+    filter: drop-shadow(0 0 4px rgba(238, 185, 78, 0.35));
+}
+
+/* Education cards */
+.education-section .timeline-item {
+    position: relative;
+    padding: 0 0 25px 15px;
+}
+
+.education-section .timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+/* Keep existing markers; no new circles added */
+.education-section .timeline-marker {
+    position: absolute;
+    left: -36px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #17120a;
+    border: 2px solid #d9a943;
+    box-shadow: 0 0 12px rgba(245, 195, 83, 0.5);
+    z-index: 2;
+}
+
+/* Card appearance */
+.education-section .timeline-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    min-height: 175px;
+    padding: 24px;
+    background: rgba(13, 12, 11, 0.88);
+    border: 1px solid rgba(218, 169, 67, 0.78);
+    border-radius: 13px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.education-section .timeline-card:hover {
+    border-color: #ffe39a;
+    box-shadow: 0 0 24px rgba(218, 169, 67, 0.15);
+}
+
+/* College and school logos */
+.education-section .education-logo {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    padding: 4px;
+    background: #fff;
+    border: 1px solid #d8ae50;
+    border-radius: 8px;
+}
+
+.education-section .school-logo {
+    background: #fff;
+}
+
+.education-section .education-copy {
+    min-width: 0;
+    flex: 1;
+}
+
+.education-section .timeline-label {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #e8bd61;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.education-section .timeline-card h3 {
+    margin: 5px 0 10px;
+    color: #ffdc88;
+    font: 600 23px/1.3 "Playfair Display", serif;
+}
+
+.education-section .timeline-card p {
+    color: #f4ead7;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.education-section .timeline-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(218, 169, 67, 0.35);
+    color: #dfd1b8;
+    font-size: 12px;
+}
+
+.education-section .timeline-bottom strong {
+    color: #ffda79;
+    font: 600 25px "Playfair Display", serif;
+}
+
+/* Right-side campus image slots */
+.education-section .education-photos {
+    display: grid;
+    grid-template-rows: repeat(3, minmax(175px, auto));
+    gap: 25px;
+}
+
+.education-section .education-photo {
+    position: relative;
+    min-width: 0;
+    min-height: 175px;
+    margin: 0;
+    overflow: hidden;
+    background: #17120b;
+    border: 1px solid #c99a35;
+    border-radius: 13px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.education-section .education-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 175px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.education-section .education-photo:hover img {
+    transform: scale(1.04);
+}
+
+.education-section .education-photo figcaption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 12px 14px;
+    color: #ffe4a0;
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.9)
+    );
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+
+/* Footer quote */
+.education-section .education-footnote {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    color: #ffda83;
+    font-family: "Playfair Display", serif;
+    font-size: 15px;
+}
+
+.education-section .education-footnote span {
+    color: #f2c14e;
+    font-size: 23px;
+}
+
+/* Mobile layout */
+@media (max-width: 900px) {
+    .education-layout {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .education-section .education-photos {
+        grid-template-rows: repeat(3, 190px);
+        gap: 18px;
+    }
+}
+
+@media (max-width: 520px) {
+    .education-section .timeline {
+        padding-left: 17px;
+    }
+
+    .education-section .timeline-item {
+        padding-left: 10px;
+        padding-bottom: 20px;
+    }
+
+    .education-section .timeline-marker {
+        left: -28px;
+        width: 16px;
+        height: 16px;
+    }
+
+    .education-section .timeline-card {
+        gap: 12px;
+        padding: 16px 12px;
+    }
+
+    .education-section .education-logo {
+        flex-basis: 45px;
+        width: 45px;
+        height: 45px;
+    }
+
+    .education-section .timeline-card h3 {
+        font-size: 18px;
+    }
+
+    .education-section .timeline-card p {
+        font-size: 12px;
+    }
+
+    .education-section .timeline-bottom {
+        font-size: 10px;
+    }
+
+    .education-section .timeline-bottom strong {
+        font-size: 21px;
+    }
+}
+/* GUNA.DEV — FULL PAGE RESPONSIVE DISPLAY */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Keep all main sections centered */
+section,
+header,
+footer {
+    width: 100%;
+    max-width: 100%;
+}
+
+section {
+    scroll-margin-top: 80px;
+}
+
+/* Laptop and desktop */
+@media (min-width: 1024px) {
+    .container,
+    .section-container,
+    .education-container,
+    .hero-container {
+        width: min(92%, 1400px);
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Smaller laptop screens */
+@media (max-width: 1200px) {
+    .timeline-card {
+        max-width: 100%;
+    }
+
+    .education-section {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+/* Mobile and tablet */
+@media (max-width: 768px) {
+    section {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .hero-container,
+    .education-container {
+        width: 100%;
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: clamp(28px, 7vw, 44px);
+        overflow-wrap: anywhere;
+    }
+
+    .timeline-card {
+        width: 100%;
+        min-width: 0;
+    }
+}
+/* EDUCATION BACKGROUND IMAGE */
+#education {
+    background-image:
+        linear-gradient(
+            rgba(12, 10, 18, 0.62),
+            rgba(12, 10, 18, 0.78)
+        ),
+        url("./education bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+/* EDUCATION — COMPACT CARDS & CENTER TIMELINE */
+
+#education .timeline {
+    position: relative;
+    width: 100%;
+    max-width: 1050px;
+    margin: 35px auto 0;
+    padding: 10px 0;
+    border-left: none;
+}
+
+/* Center the existing timeline border */
+#education .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        #8d6a27,
+        #f5d77e,
+        #b58a36
+    );
+}
+
+/* Smaller education cards */
+#education .timeline-item {
+    position: relative;
+    width: 50%;
+    margin: 0;
+    padding: 12px 35px;
+    box-sizing: border-box;
+}
+
+/* Alternate cards around the center line */
+#education .timeline-item:nth-child(odd) {
+    left: 0;
+    text-align: right;
+}
+
+#education .timeline-item:nth-child(even) {
+    left: 50%;
+    text-align: left;
+}
+
+/* Compact card content */
+#education .timeline-card {
+    display: inline-block;
+    width: 100%;
+    max-width: 390px;
+    padding: 18px 20px;
+    box-sizing: border-box;
+    text-align: left;
+}
+
+#education .timeline-card h3 {
+    font-size: 19px;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+#education .timeline-card p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 5px 0;
+}
+
+#education .timeline-card img {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+}
+
+/* Timeline markers stay on the center border */
+#education .timeline-marker {
+    position: absolute;
+    left: 100%;
+    top: 28px;
+    transform: translateX(-50%);
+    z-index: 2;
+}
+
+#education .timeline-item:nth-child(even) .timeline-marker {
+    left: 0;
+}
+
+/* Mobile layout */
+@media (max-width: 650px) {
+    #education .timeline::before {
+        left: 12px;
+    }
+
+    #education .timeline-item,
+    #education .timeline-item:nth-child(odd),
+    #education .timeline-item:nth-child(even) {
+        left: 0;
+        width: 100%;
+        padding: 12px 0 12px 35px;
+        text-align: left;
+    }
+
+    #education .timeline-marker,
+    #education .timeline-item:nth-child(even) .timeline-marker {
+        left: 12px;
+    }
+
+    #education .timeline-card {
+        max-width: 100%;
+        padding: 15px;
+    }
+}
+/* GOLD LIGHT TRAVELS ON THE CENTER BORDER */
+#education .timeline {
+    --gold-progress: 0%;
+    position: relative;
+}
+
+/* Existing center border */
+#education .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to bottom,
+        #8b692b,
+        #d4af37,
+        #8b692b
+    );
+    z-index: 1;
+}
+
+/* Bright light travels along that same border */
+#education .timeline::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 4px;
+    height: 70px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #fff5c2,
+        #ffd65c,
+        #fff5c2,
+        transparent
+    );
+    box-shadow:
+        0 0 6px #ffd65c,
+        0 0 14px rgba(255, 214, 92, 0.8);
+    z-index: 2;
+    pointer-events: none;
+    top: var(--gold-progress);
+}
+
+/* =====================================
+   GUNA.DEV - EDUCATION PERFECT ALIGNMENT
+===================================== */
+
+#education .education-layout {
+    display: block !important;
+    width: 100%;
+}
+
+#education .timeline {
+    width: 100% !important;
+    max-width: 1050px !important;
+    margin: 35px auto !important;
+    padding: 0 !important;
+    border: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 25px !important;
+}
+
+/* Remove old center timeline */
+#education .timeline::before,
+#education .timeline::after {
+    display: none !important;
+}
+
+/* Each education row */
+#education .education-row {
+    position: relative !important;
+    left: auto !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+}
+
+/* Details box */
+#education .timeline-card {
+    width: 100% !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    min-height: 200px;
+
+    display: flex !important;
+    align-items: center !important;
+    gap: 18px !important;
+
+    padding: 25px !important;
+    margin: 0 !important;
+
+    border: 1px solid rgba(255,195,75,.75) !important;
+    border-radius: 13px 0 0 13px !important;
+
+    background: linear-gradient(
+        145deg,
+        rgba(35,27,14,.97),
+        rgba(12,12,14,.98)
+    ) !important;
+}
+
+/* College and school logos */
+#education .education-logo {
+    flex: 0 0 58px !important;
+    width: 58px !important;
+    height: 58px !important;
+    object-fit: contain !important;
+}
+
+/* Details content */
+#education .education-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+#education .timeline-card h3 {
+    font-size: 21px !important;
+    line-height: 1.4 !important;
+    margin: 10px 0 !important;
+}
+
+#education .timeline-card p {
+    font-size: 13px !important;
+    line-height: 1.7 !important;
+}
+
+#education .timeline-bottom {
+    margin-top: 15px !important;
+    padding-top: 12px !important;
+}
+
+/* Picture box - exactly same height as details */
+#education .education-photo {
+    position: relative !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 200px !important;
+
+    margin: 0 !important;
+    overflow: hidden !important;
+
+    border: 1px solid rgba(255,195,75,.75) !important;
+    border-radius: 0 13px 13px 0 !important;
+
+    background: #17120b !important;
+}
+
+/* Image fills the complete box */
+#education .education-photo img {
+    position: absolute !important;
+    inset: 0 !important;
+
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+
+    object-fit: cover !important;
+    object-position: center !important;
+
+    transition: transform .5s ease !important;
+}
+
+#education .education-photo:hover img {
+    transform: scale(1.04);
+}
+
+/* Picture caption */
+#education .education-photo figcaption {
+    position: absolute !important;
+    z-index: 2;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 12px !important;
+    font-size: 9px !important;
+    text-align: center;
+    color: #ffe4a0 !important;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,.9)
+    );
+}
+
+/* Glowing center border */
+#education .education-row::after {
+    content: "";
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    left: 50%;
+
+    width: 2px;
+    transform: translateX(-50%);
+
+    background: #ffd875;
+    box-shadow:
+        0 0 7px #ffd875,
+        0 0 15px rgba(255,190,65,.8),
+        0 0 25px rgba(255,170,30,.4);
+
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    #education .education-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    #education .timeline-card {
+        padding: 18px 14px !important;
+        gap: 10px !important;
+    }
+
+    #education .education-logo {
+        flex-basis: 42px !important;
+        width: 42px !important;
+        height: 42px !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 17px !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 11px !important;
+    }
+
+    #education .education-photo {
+        min-height: 190px !important;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    #education .timeline {
+        gap: 18px !important;
+    }
+
+    #education .education-row {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    #education .timeline-card {
+        min-height: 180px;
+        padding: 13px 9px !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+    }
+
+    #education .education-logo {
+        width: 38px !important;
+        height: 38px !important;
+        flex-basis: 38px !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 15px !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 10px !important;
+    }
+
+    #education .timeline-bottom {
+        font-size: 9px !important;
+        gap: 5px !important;
+        flex-wrap: wrap;
+    }
+
+    #education .timeline-bottom strong {
+        font-size: 19px !important;
+    }
+
+    #education .education-photo {
+        min-height: 180px !important;
+    }
+
+    #education .education-photo figcaption {
+        font-size: 7px !important;
+        padding: 7px !important;
+    }
+}
+/* CENTER GOLD LIGHT LINE */
+.education-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: stretch;
+}
+
+.education-row::after {
+    content: "";
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #c5a15b,
+        #fff1bd,
+        #c5a15b,
+        transparent
+    );
+    box-shadow:
+        0 0 5px #c5a15b,
+        0 0 12px #c5a15b,
+        0 0 22px rgba(197, 161, 91, 0.8);
+    z-index: 5;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .education-row::after {
+        display: none;
+    }
+}
+/* EDUCATION CENTER GOLD LIGHT DIVIDER */
+
+
+.education-layout {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    column-gap: calc(48px + 0.3cm) !important;
+    align-items: stretch;
+}
+
+/* Center glowing line */
+.education-layout::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        #a47b32 8%,
+        #fff0b0 25%,
+        #c5a15b 50%,
+        #fff0b0 75%,
+        #a47b32 92%,
+        transparent 100%
+    );
+
+    box-shadow:
+        0 0 5px #c5a15b,
+        0 0 12px #c5a15b,
+        0 0 25px rgba(255, 220, 140, 0.8);
+
+    z-index: 20;
+    pointer-events: none;
+}
+
+/* Keep both columns above background */
+.education-layout .timeline,
+.education-layout .education-photos {
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 680px) {
+    .education-layout {
+        grid-template-columns: 1fr !important;
+        gap: 25px;
+    }
+
+    .education-layout::before {
+        display: none;
+    }
+}
+html {
+    zoom: 90%;
+}
+/* SKILL BOX LIGHT BLUE */
+.skill-card {
+    background: linear-gradient(
+        135deg,
+        #e1f5ff,
+        #b9e3f7
+    ) !important;
+
+    border: 1px solid #8bc9ed !important;
+}
+
+/* BOX TEXT COLOUR */
+.skill-card h3 {
+    color: #15364d !important;
+}
+
+.skill-card p {
+    color: #35566d !important;
+}
+
+.skill-card .skill-number {
+    color: #397fa8 !important;
+}
+
+/* DOWNLOADED LOGO SIZE */
+.skill-icon img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
+}
+/* SKILLS SECTION - DEVELOPER BACKGROUND IMAGE */
+
+                /* SKILLS SECTION BACKGROUND IMAGE */
+
+#skills.skills-section {
+    position: relative;
+    isolation: isolate;
+
+    background:
+        linear-gradient(
+            rgba(5, 7, 12, 0.45),
+            rgba(5, 7, 12, 0.60)
+        ),
+        url("./developer bg image,jpeg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+}
+
+#skills.skills-section > * {
+    position: relative;
+    z-index: 1;
+}
+/* PROJECT BOXES - SAME SIZE */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.project-card {
+    width: 100%;
+    height: 100%;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-art {
+    height: 270px;
+    flex-shrink: 0;
+}
+
+.project-card > p {
+    flex-grow: 1;
+}
+/* PROJECT VIEW BUTTON */
+
+.view-project {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px 18px;
+    border: 1px solid var(--gold);
+    background: #dceeff;
+    color: #604719;
+    font: 700 12px var(--sans);
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.view-project:hover {
+    background: var(--gold);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* DOOR OPENING ANIMATION */
+
+.project-door {
+    perspective: 1000px;
+    isolation: isolate;
+}
+
+.door-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    z-index: 5;
+    background: linear-gradient(135deg, #28231b, #806333);
+    border: 1px solid #c5a15b;
+    transition: transform .8s cubic-bezier(.7, 0, .2, 1);
+    pointer-events: none;
+}
+
+.door-left {
+    left: 0;
+    transform-origin: left center;
+}
+
+.door-right {
+    right: 0;
+    transform-origin: right center;
+}
+
+.project-card.opening .door-left {
+    transform: rotateY(-105deg);
+}
+
+.project-card.opening .door-right {
+    transform: rotateY(105deg);
+}
+
+.project-card.opening {
+    z-index: 20;
+}
+
+/* =================================
+   LUXURY PROJECT DOOR ANIMATION
+================================= */
+
+.project-door {
+    position: relative;
+    overflow: hidden;
+    perspective: 1200px;
+    isolation: isolate;
+}
+
+/* DOOR PANELS */
+
+.project-door .door-panel {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(135deg, #19130d, #6c4c24, #302113, #8a6835);
+
+    border: 2px solid #d5b36a;
+
+    box-shadow:
+        inset 0 0 25px rgba(0,0,0,.7),
+        inset 0 0 8px rgba(230,195,120,.4);
+
+    transition: transform 1.2s cubic-bezier(.7,0,.2,1);
+    pointer-events: none;
+}
+
+.project-door .door-left {
+    left: 0;
+    transform-origin: left center;
+}
+
+.project-door .door-right {
+    right: 0;
+    transform-origin: right center;
+}
+
+/* DOOR DECORATION */
+
+.door-design {
+    width: 76%;
+    height: 78%;
+    border: 2px solid #d9b96f;
+    outline: 1px solid rgba(217,185,111,.5);
+    outline-offset: -9px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    color: #f5d994;
+    text-align: center;
+    box-shadow: inset 0 0 20px rgba(0,0,0,.5);
+}
+
+.door-design span {
+    font-family: var(--serif);
+    font-size: 48px;
+    text-shadow: 0 0 18px #e6bd66;
+}
+
+.door-design small {
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.door-design i {
+    width: 35px;
+    height: 2px;
+    background: #d9b96f;
+    box-shadow: 0 0 10px #d9b96f;
+}
+
+/* CENTER LOCK */
+
+.project-door .door-lock {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+
+    z-index: 12;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(circle, #5b421f, #1c140b);
+    border: 2px solid #edce83;
+
+    box-shadow:
+        0 0 12px #c5a15b,
+        0 0 30px rgba(197,161,91,.6);
+
+    pointer-events: none;
+}
+
+.key-icon {
+    font-size: 34px;
+    display: inline-block;
+    filter: drop-shadow(0 0 5px #e7c477);
+}
+
+/* KEY TURN ANIMATION */
+
+.project-card.opening .key-icon {
+    animation: goldenKeyTurn 1s ease forwards;
+}
+
+@keyframes goldenKeyTurn {
+    0% {
+        transform: rotate(-45deg) scale(1);
+    }
+    30% {
+        transform: rotate(0deg) scale(1.25);
+    }
+    65% {
+        transform: rotate(90deg) scale(1.2);
+    }
+    100% {
+        transform: rotate(180deg) scale(0);
+        opacity: 0;
+    }
+}
+
+.project-card.opening .door-lock {
+    animation: lockDisappear 1s ease forwards;
+}
+
+@keyframes lockDisappear {
+    0%, 50% {
+        box-shadow: 0 0 35px #e9c46d;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* DOUBLE DOOR OPEN */
+
+.project-card.opening .door-left {
+    transition-delay: .8s;
+    transform: rotateY(-110deg);
+}
+
+.project-card.opening .door-right {
+    transition-delay: .8s;
+    transform: rotateY(110deg);
+}
+
+/* VIEW PROJECT BUTTON */
+
+.view-project {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px 18px;
+
+    border: 1px solid #c5a15b;
+    background: #21180e;
+    color: #e9c77c;
+
+    font: 700 12px var(--sans);
+    letter-spacing: 2px;
+
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.view-project:hover {
+    background: #c5a15b;
+    color: #17120b;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(197,161,91,.3);
+}
+
+.view-project span {
+    font-size: 18px;
+}
+
+/* KEEP BOTH PROJECT BOXES EQUAL */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 22px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.project-card > p {
+    flex-grow: 1;
+}
+
+.project-card.opening {
+    z-index: 20;
+}
+
+@media (max-width: 700px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.back-portfolio {
+    display: inline-block;
+    margin: 25px;
+    padding: 13px 22px;
+
+    border: 1px solid #c5a15b;
+    color: #c5a15b;
+    text-decoration: none;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    transition: .3s ease;
+}
+
+.back-portfolio:hover {
+    background: #c5a15b;
+    color: #17120b;
+    box-shadow: 0 0 20px rgba(197,161,91,.5);
+}
+.project-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px;
+    color: #d6b46a;
+    text-decoration: none;
+    border: 1px solid #d6b46a;
+    border-radius: 30px;
+    transition: 0.3s ease;
+}
+
+.project-back:hover {
+    background: #d6b46a;
+    color: #111;
+    transform: translateX(-5px);
+}
+.skills-section {
+    position: relative;
+    isolation: isolate;
+
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, 0.82),
+            rgba(255, 255, 255, 0.82)
+        ),
+        url("dev.bg.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    padding: 100px 8%;
+    border-radius: 20px;
+}
+.skills-section {
+    position: relative;
+    background-image: url("./dev.bg.jpg") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    padding: 100px 8%;
+}
+
+/* =========================================
+   GUNA.DEV — CONTACT SECTION
+   PREMIUM MATTE GOLD THEME
+   NO GLOW EFFECT
+========================================= */
+
+#contact.contact-section {
+    background: #100e0c !important;
+    color: #e8dcc3 !important;
+    padding: 100px 9%;
+}
+
+/* CONTACT MAIN BOX */
+
+#contact .contact-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 8%;
+    background: #191713 !important;
+    border: 1px solid #a98543 !important;
+    box-shadow: none !important;
+}
+
+/* SMALL HEADING */
+
+#contact .eyebrow {
+    color: #c5a15b !important;
+}
+
+/* MAIN TITLE */
+
+#contact .contact-panel h2 {
+    position: relative;
+    z-index: 1;
+    color: #f0dfb7 !important;
+}
+
+#contact .contact-panel h2 .gold-text {
+    color: #c5a15b !important;
+}
+
+/* DESCRIPTION */
+
+#contact .contact-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 20px 0 27px;
+    color: #d6cbb7 !important;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* EMAIL BUTTON */
+
+#contact .contact-panel .button {
+    position: relative;
+    z-index: 1;
+    background: #c5a15b !important;
+    color: #17130d !important;
+    border: 1px solid #c5a15b !important;
+    border-radius: 3px;
+    box-shadow: none !important;
+}
+
+#contact .contact-panel .button span {
+    color: #17130d !important;
+}
+
+#contact .contact-panel .button:hover {
+    background: #dfc17f !important;
+    color: #17130d !important;
+    transform: translateY(-2px);
+    box-shadow: none !important;
+}
+
+/* EMAIL ADDRESS */
+
+#contact .contact-email {
+    position: relative;
+    z-index: 1;
+    margin-top: 20px;
+    color: #c5a15b !important;
+    font-size: 12px;
+}
+
+/* GOLD CIRCLE DECORATION */
+
+#contact .contact-decoration {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(197, 161, 91, 0.22);
+    box-shadow: none !important;
+    pointer-events: none;
+}
+
+#contact .decoration-one {
+    width: 370px;
+    height: 370px;
+    right: -50px;
+    top: -130px;
+}
+
+#contact .decoration-two {
+    width: 280px;
+    height: 280px;
+    right: -4px;
+    top: -85px;
+    border-style: solid;
+    animation: none !important;
+}
+
+/* REMOVE ALL CONTACT GLOW */
+
+#contact * {
+    text-shadow: none !important;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 680px) {
+
+    #contact.contact-section {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    #contact .contact-panel {
+        padding: 55px 25px;
+    }
+
+    #contact .contact-decoration {
+        opacity: 0.45;
+    }
+}
+#education #movingCar {
+    position: absolute;
+    left: 3%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+#education #movingCar.is-visible {
+    opacity: 1;
+}
+#education {
+    position: relative !important;
+}
+
+#education #movingCar {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: absolute !important;
+    left: 3% !important;
+    top: 50%;
+    z-index: 999 !important;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+#education #movingCar .car {
+    display: block !important;
+    visibility: visible !important;
+}
+/* NEW SPORTS CAR */
+
+#education {
+    position: relative !important;
+}
+
+#education #movingCar {
+    display: block !important;
+    overflow: visible !important;
+}
+
+#education .mouse-car {
+    position: relative;
+    width: 85px;
+    height: 45px;
+}
+
+#education .mouse-car-body {
+    position: absolute;
+    width: 80px;
+    height: 19px;
+    bottom: 7px;
+    left: 2px;
+    background: linear-gradient(135deg, #fff0b0, #c5a15b, #8a6428);
+    border-radius: 12px 18px 5px 5px;
+    border: 1px solid #ffe4a0;
+}
+
+#education .mouse-car-roof {
+    position: absolute;
+    width: 43px;
+    height: 19px;
+    left: 19px;
+    top: 5px;
+    background: #c5a15b;
+    border: 2px solid #fff0b0;
+    border-radius: 16px 16px 0 0;
+}
+
+#education .mouse-car-window {
+    position: absolute;
+    width: 31px;
+    height: 12px;
+    left: 25px;
+    top: 10px;
+    background: #252321;
+    border-radius: 10px 10px 0 0;
+    z-index: 2;
+}
+
+#education .mouse-car-wheel {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    bottom: 0;
+    background: #171717;
+    border: 3px solid #c5a15b;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+#education .wheel-one {
+    left: 12px;
+}
+
+#education .wheel-two {
+    right: 10px;
+}
+/* =========================================
+   EDUCATION — TOP VIEW ROAD AND SPORTS CAR
+   ========================================= */
+
+#education {
+    position: relative !important;
+}
+
+#education #movingCar {
+    position: absolute !important;
+    left: 24px !important;
+    top: 0 !important;
+    bottom: 0 !important;
+    width: 82px !important;
+    height: auto !important;
+    z-index: 50 !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: none !important;
+}
+
+#education .road-lane {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            #292929,
+            #414141 15%,
+            #303030 50%,
+            #414141 85%,
+            #292929
+        );
+
+    border-left: 3px solid #c5a15b;
+    border-right: 3px solid #c5a15b;
+    box-shadow: 0 0 12px rgba(197,161,91,0.2);
+}
+
+/* Road center dashed line */
+
+#education .road-center-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    transform: translateX(-50%);
+
+    background: repeating-linear-gradient(
+        to bottom,
+        #f5e7bd 0px,
+        #f5e7bd 28px,
+        transparent 28px,
+        transparent 52px
+    );
+
+    opacity: 0.75;
+}
+
+/* Top view car */
+
+#education .top-view-car {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 46px;
+    height: 86px;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+}
+
+/* Main car body */
+
+#education .top-car-body {
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 36px;
+    height: 82px;
+
+    background: linear-gradient(
+        90deg,
+        #806027,
+        #e5bd65,
+        #c5a15b,
+        #806027
+    );
+
+    border: 1px solid #ffe6a5;
+    border-radius: 13px 13px 9px 9px;
+
+    box-shadow: 0 3px 8px #111;
+}
+
+/* Front hood */
+
+#education .car-hood {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    width: 24px;
+    height: 15px;
+    border-radius: 50% 50% 4px 4px;
+    background: linear-gradient(90deg, #a77b32, #f2d28c);
+}
+
+/* Front windshield */
+
+#education .car-front-glass {
+    position: absolute;
+    top: 22px;
+    left: 4px;
+    width: 26px;
+    height: 15px;
+    background: linear-gradient(135deg, #19232a, #657984);
+    border: 1px solid #e8d5a5;
+    border-radius: 5px;
+}
+
+/* Roof */
+
+#education .car-roof {
+    position: absolute;
+    top: 39px;
+    left: 6px;
+    width: 22px;
+    height: 15px;
+    background: #b38a45;
+    border-radius: 3px;
+}
+
+/* Rear glass */
+
+#education .car-rear-glass {
+    position: absolute;
+    bottom: 12px;
+    left: 4px;
+    width: 26px;
+    height: 13px;
+    background: linear-gradient(135deg, #19232a, #657984);
+    border: 1px solid #e8d5a5;
+    border-radius: 4px;
+}
+
+/* Rear bumper */
+
+#education .car-boot {
+    position: absolute;
+    bottom: 3px;
+    left: 8px;
+    width: 18px;
+    height: 5px;
+    background: #8c672d;
+    border-radius: 3px;
+}
+
+/* Wheels */
+
+#education .car-wheel {
+    position: absolute;
+    width: 7px;
+    height: 19px;
+    background: #111;
+    border: 1px solid #777;
+    border-radius: 3px;
+    z-index: 3;
+}
+
+#education .wheel-fl {
+    left: 0;
+    top: 13px;
+}
+
+#education .wheel-fr {
+    right: 0;
+    top: 13px;
+}
+
+#education .wheel-rl {
+    left: 0;
+    bottom: 12px;
+}
+
+#education .wheel-rr {
+    right: 0;
+    bottom: 12px;
+}
+
+/* Headlights */
+
+#education .car-headlight {
+    position: absolute;
+    top: 3px;
+    width: 7px;
+    height: 4px;
+    background: #fff2bd;
+    border-radius: 3px;
+    z-index: 4;
+    box-shadow: 0 0 7px #fff0b0;
+}
+
+#education .light-left {
+    left: 9px;
+}
+
+#education .light-right {
+    right: 9px;
+}
+
+/* Tail lights */
+
+#education .car-taillight {
+    position: absolute;
+    bottom: 10px;
+    width: 7px;
+    height: 8px;
+    background: #e22b22;
+    border-radius: 2px;
+    z-index: 4;
+}
+
+#education .tail-left {
+    left: 9px;
+}
+
+#education .tail-right {
+    right: 9px;
+}
+/* EDUCATION ROAD — NEXT TO CONTENT */
+
+#education {
+    position: relative !important;
+    overflow: hidden;
+}
+
+/* Vertical road */
+#education::before {
+    content: "";
+    position: absolute;
+    top: 315px;
+    bottom: 180px;
+    left: 12%;
+    width: 50px;
+    border-left: 3px solid #c5a15b;
+    border-right:04px solid #c5a15b;
+    border-radius: 8px;
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0px,
+            transparent 38px,
+            #e4d6ad 38px,
+            #e4d6ad 62px,
+            transparent 62px,
+            transparent 100px
+        ),
+        #272c27;
+    opacity: 0.9;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Car position */
+#education #movingCar {
+    position: absolute !important;
+    left:110px;
+    width: 50px !important;
+    height:2100px!important;
+    top:315px;
+    bottom:180px;
+    z-index: 20 !important;
+    transform: translateY(-50%) !important;
+    opacity: 1 !important;
+    display: block !important;
+    pointer-events: none;
+}
+
+/* Top-view sports car */
+#education .mouse-car {
+    position: relative;
+    width: 50px;
+    height:090px;
+    border-radius: 17px 17px 11px 11px;
+    background: linear-gradient(
+        90deg,
+        #8a6428,
+        #f3d78e 35%,
+        #c5a15b 70%,
+        #8a6428
+    );
+    border: 2px solid #ffe6a3;
+    box-shadow: 0 002px #c5a15b88;
+}
+
+/* Front windshield */
+#education .mouse-car-roof {
+    position: absolute;
+    top: 13px;
+    left: 7px;
+    width: 32px;
+    height: 23px;
+    border-radius: 10px 10px 4px 4px;
+    background: #202a30;
+    border: 2px solid #e8c879;
+}
+
+/* Rear window */
+#education .mouse-car-window {
+    position: absolute;
+    bottom: 12px;
+    left: 8px;
+    width: 30px;
+    height: 17px;
+    border-radius: 4px 4px 9px 9px;
+    background: #202a30;
+    border: 2px solid #e8c879;
+}
+
+/* Wheels */
+#education .mouse-car-wheel {
+    position: absolute;
+    width: 7px;
+    height: 17px;
+    background: #111;
+    border-radius: 4px;
+}
+
+#education .wheel-one {
+    left: -5px;
+    top: 20px;
+}
+
+#education .wheel-two {
+    right: -5px;
+    top: 20px;
+}
+/* EDUCATION ROAD */
+#education {
+    position: relative;
+    overflow: hidden;
+}
+
+#movingCar {
+    position: absolute;
+    top: 0;
+    left: 18px;
+    width: 64px;
+    height: 100%;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 1;
+    visibility: visible;
+}
+
+.education-road {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 64px;
+    height: 100%;
+    background: #171717;
+    border-left: 2px solid #9b8148;
+    border-right: 2px solid #9b8148;
+    box-shadow: 0 0 12px rgba(197, 161, 91, 0.15);
+}
+
+.road-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    transform: translateX(-50%);
+    background: repeating-linear-gradient(
+        to bottom,
+        #c5a15b 0px,
+        #c5a15b 22px,
+        transparent 22px,
+        transparent 42px
+    );
+    opacity: 0.8;
+}
+
+/* TOP VIEW SPORTS CAR */
+.top-road-car {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    width: 34px;
+    height: 66px;
+    transform: translate(-50%, -50%);
+    border-radius: 13px 13px 9px 9px;
+    background: linear-gradient(90deg, #8b6428, #e2bd70, #9b7135);
+    border: 1px solid #f1d28b;
+    box-shadow: 0 0 12px rgba(197, 161, 91, 0.5);
+    transition: top 0.12s linear;
+    z-index: 5;
+}
+
+.car-roof {
+    position: absolute;
+    width: 22px;
+    height: 30px;
+    top: 18px;
+    left: 10px;
+    border-radius: 7px;
+    background: linear-gradient(180deg, #171d24, #35414a);
+    border: 1px solid #bda16a;
+}
+
+.car-window-front {
+    position: absolute;
+    top: 7px;
+    left: 7px;
+    width: 18px;
+    height: 12px;
+    border-radius: 7px 7px 2px 2px;
+    background: #263b49;
+}
+
+.car-window-back {
+    position: absolute;
+    bottom: 7px;
+    left: 7px;
+    width: 18px;
+    height: 10px;
+    border-radius: 2px 2px 5px 5px;
+    background: #263b49;
+}
+
+.car-wheel {
+    position: absolute;
+    width: 5px;
+    height: 13px;
+    background: #080808;
+    border-radius: 3px;
+}
+
+.top-left {
+    left: -4px;
+    top: 14px;
+}
+
+.top-right {
+    right: -4px;
+    top: 14px;
+}
+
+.bottom-left {
+    left: -4px;
+    bottom: 12px;
+}
+
+.bottom-right {
+    right: -4px;
+    bottom: 12px;
+}
+
+.car-headlight {
+    position: absolute;
+    top: 2px;
+    width: 7px;
+    height: 4px;
+    background: #fff2b5;
+    border-radius: 3px;
+    box-shadow: 0 0 6px #ffe5a0;
+}
+
+.car-headlight.left {
+    left: 4px;
+}
+
+.car-headlight.right {
+    right: 4px;
+}
+
+@media (max-width: 768px) {
+    #movingCar {
+        left: 5px;
+        width: 42px;
+    }
+
+    .education-road {
+        width: 42px;
+    }
+
+    .top-road-car {
+        transform: translate(-50%, -50%) scale(0.85);
+    }
+}
+/* EDUCATION ROAD & TOP VIEW CAR */
+
+#education {
+    position: relative !important;
+    overflow: hidden;
+}
+
+#movingCar {
+    position: absolute;
+    top: 0;
+    right: 50px;
+    width: 150px;
+    height: 100%;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 1;
+    visibility: visible;
+}
+
+.education-road {
+    position: absolute;
+    top: 65%;
+    left: 460%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 150%;
+    background: #252525;
+    border-left: 3px solid #b99a55;
+    border-right: 3px solid #b99a55;
+    border-radius: 17px;
+    overflow: visible;
+}
+
+.road-line {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+    height: 50%;
+    width: 4px;
+    background: repeating-linear-gradient(
+        to bottom,
+        #e7d39a 0px,
+        #e7d39a 35px,
+        transparent 35px,
+        transparent 65px
+    );
+}
+
+/* TOP VIEW SPORTS CAR */
+
+.top-road-car {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 43px;
+    height: 80px;
+    border-radius: 15px 15px 10px 10px;
+    background: linear-gradient(90deg, #8c6428, #f1d18a, #a77a35);
+    border: 2px solid #f5dda5;
+    box-shadow: 0 0 12px #c5a15b88;
+    z-index: 5;
+}
+
+.car-window-front {
+    position: absolute;
+    top: 9px;
+    left: 7px;
+    width: 25px;
+    height: 19px;
+    background: #17232d;
+    border-radius: 7px 7px 3px 3px;
+}
+
+.car-roof {
+    position: absolute;
+    top: 31px;
+    left: 8px;
+    width: 23px;
+    height: 20px;
+    background: #d7b66d;
+    border-radius: 4px;
+}
+
+.car-window-back {
+    position: absolute;
+    bottom: 8px;
+    left: 7px;
+    width: 25px;
+    height: 17px;
+    background: #17232d;
+    border-radius: 3px 3px 7px 7px;
+}
+
+.car-wheel {
+    position: absolute;
+    width: 6px;
+    height: 17px;
+    background: #090909;
+    border-radius: 3px;
+}
+
+.top-left {
+    top: 17px;
+    left: -5px;
+}
+
+.top-right {
+    top: 17px;
+    right: -5px;
+}
+
+.bottom-left {
+    bottom: 17px;
+    left: -5px;
+}
+
+.bottom-right {
+    bottom: 17px;
+    right: -5px;
+}
+
+.car-headlight {
+    position: absolute;
+    top: -3px;
+    width: 8px;
+    height: 5px;
+    background: #fff4c4;
+    border-radius: 5px;
+    box-shadow: 0 0 8px #fff0ad;
+}
+
+.car-headlight.left {
+    left: 5px;
+}
+
+.car-headlight.right {
+    right: 5px;
+}
+
+@media (max-width: 768px) {
+    #movingCar {
+        right: 5px;
+        width: 65px;
+    }
+
+    .education-road {
+        width: 48px;
+    }
+
+    .top-road-car {
+        transform: translateX(-50%) scale(.8);
+        transform-origin: top center;
+    }
+}
+/* ===== FINAL EDUCATION CAR FIX ===== */
+
+#education {
+    position: relative !important;
+    overflow: hidden;
+}
+
+#education #movingCar {
+    position: absolute !important;
+    left: 24px !important;
+    right: auto !important;
+    top: 190px !important;
+    bottom: 0 !important;
+    width: 64px !important;
+    height: 75% !important;
+    z-index: 50 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: none !important;
+}
+
+#education .education-road {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 64px !important;
+    height: 100% !important;
+    transform: none !important;
+    border-radius: 0 !important;
+}
+
+#education .road-line {
+    height: 100% !important;
+}
+
+#education .top-road-car {
+    position: absolute !important;
+    top: 45px;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    transition: top 0.12s linear;
+    z-index: 10;
+}
+
+@media (max-width: 768px) {
+    #education #movingCar {
+        left: 8px !important;
+        width: 46px !important;
+    }
+
+    #education .education-road {
+        width: 46px !important;
+    }
+}
+
+/* INDIVIDUAL SKILL CARD FLIP */
+
+.skill-card {
+    perspective: 1000px;
+    min-height: 220px;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer;
+}
+
+.skill-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(.2,.75,.3,1);
+}
+
+.skill-card:hover .skill-flip-inner,
+.skill-card:focus .skill-flip-inner {
+    transform: rotateY(180deg);
+}
+
+.skill-face {
+    position: absolute;
+    inset: 0;
+    padding: 27px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg,#e1f5ff,#b9e3f7);
+    border: 1px solid #8bc9ed;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.skill-front {
+    transform: rotateY(0deg);
+}
+
+.skill-back {
+    transform: rotateY(180deg);
+}
+
+.skill-face h3 {
+    color: #15364d !important;
+}
+
+.skill-face p {
+    color: #35566d !important;
+}
+
+.skill-face .skill-number {
+    position: absolute;
+    top: 19px;
+    right: 20px;
+    color: #397fa8 !important;
+}
+
+.skill-face .skill-icon img {
+    width: 45px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
+}
+
+.skill-face .skill-tag {
+    color: #397fa8 !important;
+}
+
+.skill-card:hover .skill-face {
+    border-color: #397fa8;
+    box-shadow: 0 12px 28px rgba(30,90,125,0.18);
+}
+
+@media (max-width: 600px) {
+    .skill-flip-inner {
+        height: 220px;
+    }
+
+    .skill-face {
+        padding: 20px 16px;
+    }
+}
+.skill-card {
+    perspective: 1000px;
+    min-height: 220px;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+}
+
+.skill-flip-inner {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(.2,.75,.3,1);
+}
+
+.skill-face {
+    position: absolute;
+    inset: 0;
+    padding: 27px 24px;
+    background: linear-gradient(135deg,#e1f5ff,#b9e3f7);
+    border: 1px solid #8bc9ed;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.skill-front {
+    transform: rotateY(0deg);
+}
+
+.skill-back {
+    transform: rotateY(180deg);
+}
+/* Reduce space after Skills section */
+.skills-section {
+    padding-bottom: 35px !important;
+}
+
+#projects {
+    padding-top: 35px !important;
+}
+
+/* CONTACT SOCIAL LINKS */
+
+.contact-socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.contact-socials a {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 50%;
+    color: #d4af37;
+    background: rgba(212, 175, 55, 0.06);
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.contact-socials a:hover {
+    background: #d4af37;
+    color: #111;
+    transform: translateY(-6px);
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.25);
+}
+
+@media (max-width: 600px) {
+    .contact-socials {
+        gap: 12px;
+    }
+
+    .contact-socials a {
+        width: 43px;
+        height: 43px;
+    }
+}
+
+/* CONTACT CONTENT */
+
+.contact-info {
+    max-width: 600px;
+    margin: 35px auto;
+    padding: 22px;
+    border-top: 1px solid rgba(212, 175, 55, 0.4);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+}
+
+.contact-info h3 {
+    color: #d4af37;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.contact-info p {
+    color: #d0c8b8;
+    line-height: 1.8;
+}
+
+.contact-socials {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 35px 0;
+}
+
+.contact-socials a {
+    width: 100px;
+    min-height: 85px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 12px;
+    color: #d4af37;
+    background: rgba(212, 175, 55, 0.05);
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.contact-socials a span {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.contact-socials a small {
+    font-size: 12px;
+    color: #e8dfcd;
+}
+
+.contact-socials a:hover {
+    background: #d4af37;
+    color: #111;
+    transform: translateY(-7px);
+}
+
+.contact-socials a:hover small {
+    color: #111;
+}
+
+.contact-bottom {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.contact-bottom p {
+    color: #d0c8b8;
+    font-style: italic;
+}
+
+.contact-bottom span {
+    display: block;
+    margin-top: 12px;
+    color: #d4af37;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 600px) {
+    .contact-socials {
+        gap: 10px;
+    }
+
+    .contact-socials a {
+        width: 85px;
+    }
+}
+/* CONTACT SECTION TEXT SIZE */
+
+.contact-panel .eyebrow {
+    font-size: 15px;
+}
+
+.contact-panel h2 {
+    font-size: 48px;
+    line-height: 1.3;
+}
+
+.contact-panel .contact-copy {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.contact-info h3 {
+    font-size: 26px;
+}
+
+.contact-info p {
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.contact-socials a small {
+    font-size: 14px;
+}
+
+.contact-bottom p {
+    font-size: 16px;
+}
+
+.contact-bottom span {
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+    .contact-panel h2 {
+        font-size: 34px;
+    }
+
+    .contact-panel .contact-copy {
+        font-size: 16px;
+    }
+}
+
+
+/* EDUCATION CARD - TEXT SIZE FIX */
+
+section#education h3 {
+    font-size: 27px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+}
+
+section#education h4 {
+    font-size: 23px !important;
+    line-height: 1.4 !important;
+}
+
+section#education p {
+    font-size: 15px !important;
+    line-height: 1.7 !important;
+}
+
+section#education .education-card h3,
+section#education .education-card h4,
+section#education .education-card p {
+    font-size: 17px !important;
+}
+
+section#education .education-card h3 {
+    font-size: 27px !important;
+}
+
+section#education .education-card h4 {
+    font-size: 23px !important;
+}
+
+/* CGPA / PERCENTAGE VALUES */
+
+section#education .education-card strong {
+    font-size: 25px !important;
+}
+
+@media (max-width: 600px) {
+    section#education h3,
+    section#education .education-card h3 {
+        font-size: 21px !important;
+    }
+
+    section#education p {
+        font-size: 20px !important;
+    }
+}
+
+/* ===== EDUCATION TEXT - BIGGER FONT ===== */
+
+#education .timeline-card h3 {
+    font-size: 27px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+}
+
+#education .timeline-card p {
+    font-size: 20px !important;
+    line-height: 1.7 !important;
+}
+
+#education .timeline-label {
+    font-size: 16px !important;
+    font-weight: 700 !important;
+}
+
+#education .timeline-bottom span {
+    font-size: 17px !important;
+}
+
+#education .timeline-bottom strong {
+    font-size: 30px !important;
+}
+
+#education .education-photo figcaption {
+    font-size: 13px !important;
+}
+
+/* Mobile */
+@media (max-width: 650px) {
+    #education .timeline-card h3 {
+        font-size: 23px !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 17px !important;
+    }
+
+    #education .timeline-label {
+        font-size: 14px !important;
+    }
+
+    #education .timeline-bottom span {
+        font-size: 14px !important;
+    }
+
+    #education .timeline-bottom strong {
+        font-size: 25px !important;
+    }
+
+    #education .education-photo figcaption {
+        font-size: 10px !important;
+    }
+}
+
+/* Education final quote - bigger font */
+#education .education-footnote,
+#education .education-footnote p,
+#education .education-footnote span {
+    font-size: 22px !important;
+    line-height: 1.6 !important;
+    font-weight: 700 !important;
+}
+
+@media (max-width: 650px) {
+    #education .education-footnote,
+    #education .education-footnote p,
+    #education .education-footnote span {
+        font-size: 18px !important;
+    }
+}
+/* ===== SKILLS TEXT - BIGGER FONT ===== */
+
+#skills .skill-card h3 {
+    font-size: 27px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+}
+
+#skills .skill-card p {
+    font-size: 20px !important;
+    line-height: 1.7 !important;
+}
+
+@media (max-width: 650px) {
+    #skills .skill-card h3 {
+        font-size: 23px !important;
+    }
+
+    #skills .skill-card p {
+        font-size: 17px !important;
+    }
+}
+/* ===== PROJECTS TEXT - BIGGER FONT ===== */
+
+#projects .project-card h3 {
+    font-size: 27px !important;
+    line-height: 1.4 !important;
+    font-weight: 700 !important;
+}
+
+#projects .project-card p {
+    font-size: 20px !important;
+    line-height: 1.7 !important;
+}
+
+#projects .project-card a,
+#projects .project-card button {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+}
+
+@media (max-width: 650px) {
+    #projects .project-card h3 {
+        font-size: 23px !important;
+    }
+
+    #projects .project-card p {
+        font-size: 17px !important;
+    }
+
+    #projects .project-card a,
+    #projects .project-card button {
+        font-size: 16px !important;
+    }
+}
+/* ===== CONTACT TEXT - BIGGER FONT ===== */
+
+#contact h2 {
+    font-size: 38px !important;
+    line-height: 1.4 !important;
+}
+
+#contact h3 {
+    font-size: 27px !important;
+}
+
+#contact p {
+    font-size: 20px !important;
+    line-height: 1.7 !important;
+}
+
+#contact a,
+#contact button,
+#contact label {
+    font-size: 18px !important;
+}
+
+#contact input,
+#contact textarea {
+    font-size: 18px !important;
+}
+
+@media (max-width: 650px) {
+    #contact h2 {
+        font-size: 30px !important;
+    }
+
+    #contact h3 {
+        font-size: 23px !important;
+    }
+
+    #contact p {
+        font-size: 17px !important;
+    }
+
+    #contact a,
+    #contact button,
+    #contact label,
+    #contact input,
+    #contact textarea {
+        font-size: 16px !important;
+    }
+}
+/* ===== BACK TO TOP ARROW ===== */
+
+#backToTop {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    width: 55px;
+    height: 55px;
+    border: 2px solid #C5A15B;
+    border-radius: 50%;
+    background: #111;
+    color: #C5A15B;
+    font-size: 32px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 9999;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(40px);
+
+    transition: all 0.4s ease;
+}
+
+#backToTop.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+#backToTop:hover {
+    background: #C5A15B;
+    color: #111;
+    box-shadow: 0 0 15px #C5A15B;
+}
+
+@media (max-width: 650px) {
+    #backToTop {
+        width: 45px;
+        height: 45px;
+        font-size: 26px;
+        right: 18px;
+        bottom: 20px;
+    }
+}
+#backToTop:hover {
+    background: #C5A15B;
+    color: #111;
+    box-shadow:
+        0 0 10px #C5A15B,
+        0 0 25px #C5A15B,
+        0 0 40px rgba(197, 161, 91, 0.7);
+    border-color: #f5d58a;
+    transform: translateY(0) scale(1.12);
+}
+
+.scooty-track {
+    position: fixed;
+    top: 0px;
+    left: 20px;
+    width: calc(100% - 40px);
+    height: 55px;
+    z-index: 99999;
+    pointer-events: none;
+    overflow: hidden;
+    clip-path: inset(0);
+}
+
+.scooty-line {
+    position: absolute;
+    top: 37px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #C5A15B;
+    box-shadow: 0 0 8px #C5A15B;
+}
+
+.scooty-line {
+    position: absolute;
+    top: 37px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #C5A15B;
+    box-shadow: 0 0 8px #C5A15B;
+}
+
+.gold-scooty {
+    position: absolute;
+    top: -5px;
+    left: 0;
+    width: 85px;
+    height: 48px;
+    opacity: 1;
+    visibility: visible;
+    display: block;
+    transition: none;
+}
+
+.gold-scooty svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.scooty-track {
+    position: fixed;
+    top: 0;
+    left: 20px;
+    width: calc(100% - 40px);
+    height: 55px;
+    z-index: 10000;
+    pointer-events: none;
+    background: #0b0b0b;
+}
+
+.scooty-line {
+    top: 37px;
+    z-index: 10001;
+}
+
+.site-header {
+    position: sticky;
+    top: 55px;
+    z-index: 999;
+    background: #f8a4a4;
+}
+/* GUNA.DEV DIGITAL IDENTITY INTRO */
+
+#gunaIntro {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    background: #050505;
+    z-index: 200000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#gunaIntro.intro-finished {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+#introCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.intro-caption {
+    position: absolute;
+    top: 68%;
+    width: 100%;
+    text-align: center;
+    color: #d5b46b;
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: 600;
+    opacity: 0;
+    animation: introCaption 1s ease 3.2s forwards;
+}
+
+@keyframes introCaption {
+    to {
+        opacity: 1;
+        letter-spacing: 7px;
+    }
+}
+
+@media (max-width: 600px) {
+    .intro-caption {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+}
+
+/* ===== GUNA.DEV CINEMATIC HUMAN INTRO ===== */
+
+#gunaCinematicIntro {
+    position: fixed;
+    inset: 0;
+    z-index: 200000;
+    background: #050505;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    perspective: 1000px;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+#gunaCinematicIntro.intro-exit {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.human-scene {
+    position: relative;
+    width: 260px;
+    height: 430px;
+    transform-style: preserve-3d;
+    animation: humanRise 1.5s ease forwards;
+}
+
+.human-head {
+    position: absolute;
+    width: 145px;
+    height: 175px;
+    border-radius: 48% 48% 45% 45%;
+    background: linear-gradient(110deg, #75501d, #ffe2a0, #a7782b);
+    left: 57px;
+    top: 0;
+    box-shadow: 0 0 35px #c99b45;
+    transform-style: preserve-3d;
+    animation: headRotate 3s ease-in-out 1.2s forwards;
+    z-index: 3;
+}
+
+.human-head::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, #fff0bb66, transparent);
+}
+
+.human-body {
+    position: absolute;
+    top: 170px;
+    left: 0;
+    width: 260px;
+    height: 260px;
+    opacity: 0;
+    animation: bodyAppear 1.5s ease 3.5s forwards;
+}
+
+.human-neck {
+    position: absolute;
+    width: 55px;
+    height: 45px;
+    left: 103px;
+    top: -10px;
+    background: linear-gradient(90deg, #94651f, #ffe4a2, #94651f);
+}
+
+.human-chest {
+    position: absolute;
+    width: 165px;
+    height: 150px;
+    left: 47px;
+    top: 25px;
+    background: linear-gradient(110deg, #80551d, #f6d68a, #80551d);
+    clip-path: polygon(25% 0, 75% 0, 100% 30%, 85% 100%, 15% 100%, 0 30%);
+}
+
+.human-arm {
+    position: absolute;
+    width: 42px;
+    height: 145px;
+    top: 30px;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #80551d, #f6d68a, #80551d);
+}
+
+.human-arm.left {
+    left: 28px;
+    transform: rotate(12deg);
+}
+
+.human-arm.right {
+    right: 28px;
+    transform: rotate(-12deg);
+}
+
+.human-leg {
+    position: absolute;
+    width: 57px;
+    height: 125px;
+    top: 160px;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #80551d, #f6d68a, #80551d);
+}
+
+.human-leg.left {
+    left: 65px;
+}
+
+.human-leg.right {
+    right: 65px;
+}
+
+#goldParticles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.guna-revival {
+    position: absolute;
+    color: #e5bd69;
+    font-size: clamp(38px, 9vw, 95px);
+    font-weight: 800;
+    letter-spacing: 8px;
+    opacity: 0;
+    transform: scale(.4);
+    text-shadow: 0 0 30px #d5a642;
+    z-index: 5;
+}
+
+.guna-revival span {
+    color: #fff0b5;
+}
+
+.intro-tagline {
+    position: absolute;
+    top: 68%;
+    color: #d5a642;
+    font-size: 10px;
+    letter-spacing: 5px;
+    opacity: 0;
+    z-index: 6;
+}
+
+@keyframes humanRise {
+    from { transform: translateY(120px) scale(.7); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+@keyframes headRotate {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(360deg); }
+}
+
+@keyframes bodyAppear {
+    from { opacity: 0; transform: scaleY(.2); }
+    to { opacity: 1; transform: scaleY(1); }
+}
+
+#gunaCinematicIntro.show-logo .human-scene {
+    animation: humanDissolve 1.2s ease forwards;
+}
+
+@keyframes humanDissolve {
+    to {
+        opacity: 0;
+        transform: scale(1.2);
+        filter: blur(15px);
+    }
+}
+
+#gunaCinematicIntro.show-logo .guna-revival {
+    animation: logoRevive 1.5s ease 1s forwards;
+}
+
+#gunaCinematicIntro.show-logo .intro-tagline {
+    animation: taglineReveal 1s ease 2s forwards;
+}
+
+@keyframes logoRevive {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes taglineReveal {
+    to { opacity: 1; }
+}
+.profile-photo {
+    width: 350px;
+    height: 350px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    flex-shrink: 0;
+    box-sizing: border-box;
+}
+
+/* FBGA PROJECT — REVEAL ANIMATION FIX */
+
+.project-page .reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.project-page .reveal.visible,
+.project-page .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-page .reveal:nth-child(2) {
+    transition-delay: 0.12s;
+}
+
+.project-page .reveal:nth-child(3) {
+    transition-delay: 0.24s;
+}
+
+.project-page .reveal:nth-child(4) {
+    transition-delay: 0.36s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-page .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+/* FBGA PROJECT - REVEAL ANIMATION FIX */
+body.project-page .reveal {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(24px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease,
+        visibility 0.8s ease;
+}
+
+body.project-page .reveal.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+} 
+/* FBGA content visibility fix */
+body.project-page .reveal {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+
+/* FBGA PROJECT - REVEAL ANIMATION FIX */
+.project-page .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.project-page .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.project-back {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+    z-index: 9999;
+    margin: 20px;
+    text-decoration: none;
+}
+.back-link,
+.project-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 26px;
+    border: 1px solid rgba(212, 175, 55, 0.7);
+    border-radius: 50px;
+    background: rgba(212, 175, 55, 0.12);
+    color: #d4af37 !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.back-link:hover,
+.project-back:hover {
+    background: #d4af37;
+    color: #111 !important;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+}
+.back-button-container {
+    display: flex;
+    justify-content: center;
+    margin: 30px auto;
+}
+
+.back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 28px;
+    background: linear-gradient(135deg, #d4af37, #f5d77a);
+    color: #111 !important;
+    border: 1px solid #d4af37;
+    border-radius: 50px;
+    text-decoration: none !important;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(212, 175, 55, 0.35);
+}
+header a.back.project-back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border: 1px solid #C5A15B;
+    border-radius: 30px;
+    background: transparent;
+    color: #C5A15B;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+header a.back.project-back:hover {
+    background: #C5A15B;
+    color: #17110a;
+    box-shadow: 0 0 18px rgba(197, 161, 91, 0.35);
+}
+
+/* ==========================================
+   GUNA.DEV — CONTENT VISIBILITY SAFETY FIX
+========================================== */
+
+/* Make portfolio content visible */
+main section,
+main section .reveal,
+main section .reveal.visible,
+.hero .reveal {
+    visibility: visible;
+}
+
+/* Prevent reveal animation from permanently hiding content */
+main section .reveal {
+    opacity: 1;
+}
+
+/* Keep intro above the portfolio only while it is active */
+#gunaCinematicIntro:not(.intro-finished) {
+    z-index: 99999;
+}
+
+/* Hide completed intro */
+#gunaCinematicIntro.intro-finished {
+    display: none !important;
+}
+
+#gunaRevival.intro-finished {
+    display: none !important;
+}
+
+/* ==========================================
+   GUNA.DEV — ANCIENT TREASURE SKILLS MAP
+========================================== */
+
+#skills .guna-treasure-map {
+    --map-gold: #c99b45;
+
+    position: relative;
+    isolation: isolate;
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(190px, auto));
+    gap: 100px 35px !important;
+    padding: 65px 35px !important;
+    margin-top: 45px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(ellipse at 20% 20%, #f5dfaa 0%, transparent 45%),
+        radial-gradient(ellipse at 80% 75%, #c99b65 0%, transparent 55%),
+        linear-gradient(135deg, #e9d19d, #c7a878 50%, #ead6a9);
+
+    border: 10px solid #684b2b;
+    border-radius: 14px;
+
+    box-shadow:
+        inset 0 0 35px rgba(73, 43, 15, .55),
+        0 15px 40px rgba(0, 0, 0, .35);
+}
+
+/* Old parchment texture */
+
+#skills .guna-treasure-map::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            12deg,
+            transparent 0px,
+            rgba(90, 55, 20, .035) 2px,
+            transparent 4px,
+            transparent 9px
+        ),
+        radial-gradient(circle at 50% 50%,
+            transparent 45%,
+            rgba(72, 42, 16, .25) 100%);
+}
+
+/* Map route */
+
+#skills .guna-map-route {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
+}
+
+#skills .guna-map-route path {
+    fill: none;
+    stroke: #79501e;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 12 13;
+    stroke-dashoffset: 1500;
+    filter: drop-shadow(0 0 5px rgba(255, 211, 112, .9));
+}
+
+#skills .guna-treasure-map.map-open .guna-map-route path {
+    animation: gunaDrawMapRoute 5s ease forwards;
+}
+
+@keyframes gunaDrawMapRoute {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Skill cards follow the treasure route */
+
+#skills .guna-treasure-map > [data-flip-card] {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-width: 0;
+    grid-row: auto;
+    grid-column: auto;
+
+    opacity: 0;
+    filter: sepia(.25);
+    transition:
+        opacity .8s ease,
+        filter .8s ease,
+        box-shadow .5s ease;
+}
+
+/* Treasure path order: 1 → 2 → 3 → 4 → 5 → 6 */
+
+#skills .guna-treasure-map > [data-flip-card]:nth-of-type(1) {
+    grid-row: 1;
+    grid-column: 1;
+}
+
+#skills .guna-treasure-map > [data-flip-card]:nth-of-type(2) {
+    grid-row: 1;
+    grid-column: 2;
+}
+
+#skills .guna-treasure-map > [data-flip-card]:nth-of-type(3) {
+    grid-row: 1;
+    grid-column: 3;
+}
+
+#skills .guna-treasure-map > [data-flip-card]:nth-of-type(4) {
+    grid-row: 2;
+    grid-column: 3;
+}
+
+#skills .guna-treasure-map > [data-flip-card]:nth-of-type(5) {
+    grid-row: 2;
+    grid-column: 2;
+}
+
+#skills .guna-treasure-map > [data-flip-card]:nth-of-type(6) {
+    grid-row: 2;
+    grid-column: 1;
+}
+
+/* Sequential treasure reveal */
+
+#skills .guna-treasure-map.map-open > [data-flip-card] {
+    opacity: 1;
+    filter: sepia(0);
+    animation: gunaSkillReveal .9s ease both,
+               gunaSkillGlow 3s ease-in-out infinite;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(1) {
+    animation-delay: .4s, 1.3s;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(2) {
+    animation-delay: 1.2s, 2.1s;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(3) {
+    animation-delay: 2s, 2.9s;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(4) {
+    animation-delay: 2.8s, 3.7s;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(5) {
+    animation-delay: 3.6s, 4.5s;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(6) {
+    animation-delay: 4.4s, 5.3s;
+}
+
+@keyframes gunaSkillReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes gunaSkillGlow {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(255, 202, 91, 0);
+    }
+    50% {
+        box-shadow:
+            0 0 18px rgba(255, 202, 91, .65),
+            0 0 35px rgba(255, 202, 91, .25);
+    }
+}
+
+/* Mobile treasure map */
+
+@media (max-width: 700px) {
+    #skills .guna-treasure-map {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(6, minmax(150px, auto));
+        gap: 35px !important;
+        padding: 35px 18px !important;
+    }
+
+    #skills .guna-treasure-map > [data-flip-card] {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+    }
+
+    #skills .guna-map-route path {
+        stroke-width: 7;
+        stroke-dasharray: 9 12;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #skills .guna-treasure-map *,
+    #skills .guna-treasure-map path {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+/* ==========================================
+   ROYAL SCROLL — LEFT TO RIGHT OPENING
+========================================== */
+
+#skills .guna-treasure-map {
+    position: relative;
+    overflow: hidden;
+    background: #49331f !important;
+}
+
+/* Parchment page opens from left to right */
+
+#skills .guna-treasure-map::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            8deg,
+            transparent 0 5px,
+            rgba(90, 55, 20, .07) 6px,
+            transparent 8px 13px
+        ),
+        radial-gradient(
+            ellipse at center,
+            #f1dfb6 0%,
+            #d9bd89 75%,
+            #ad8651 100%
+        );
+
+    clip-path: inset(0 100% 0 0);
+}
+
+#skills .guna-treasure-map.map-open::before {
+    animation: royalPageUnroll 3s cubic-bezier(.65, 0, .25, 1) forwards;
+}
+
+@keyframes royalPageUnroll {
+    0% {
+        clip-path: inset(0 100% 0 0);
+    }
+    100% {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* Moving wooden scroll roller */
+
+#skills .guna-treasure-map::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    top: -8px;
+    bottom: -8px;
+    left: 0;
+    width: 42px;
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #402510,
+            #9a6930 22%,
+            #e2bd79 48%,
+            #855323 75%,
+            #3c2513
+        );
+
+    box-shadow:
+        0 0 12px rgba(0, 0, 0, .55),
+        inset 3px 0 5px rgba(255, 225, 160, .5),
+        inset -4px 0 5px rgba(0, 0, 0, .45);
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+#skills .guna-treasure-map.map-open::after {
+    opacity: 1;
+    animation: royalScrollRoll 3s cubic-bezier(.65, 0, .25, 1) forwards;
+}
+
+@keyframes royalScrollRoll {
+    from {
+        left: 0;
+    }
+    to {
+        left: calc(100% - 42px);
+    }
+}
+
+/* Map and skill layers */
+
+#skills .guna-map-route {
+    z-index: 1;
+}
+
+#skills .guna-treasure-map > [data-flip-card] {
+    z-index: 2;
+}
+
+/* Reveal skills after the scroll has opened */
+
+#skills .guna-treasure-map.map-open > [data-flip-card] {
+    animation: gunaSkillReveal .9s ease both,
+               gunaSkillGlow 3s ease-in-out infinite;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(1) {
+    animation-delay: 3.1s, 4.1s;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(2) {
+    animation-delay: 3.8s, 4.8s;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(3) {
+    animation-delay: 4.5s, 5.5s;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(4) {
+    animation-delay: 5.2s, 6.2s;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(5) {
+    animation-delay: 5.9s, 6.9s;
+}
+
+#skills .guna-treasure-map.map-open > [data-flip-card]:nth-of-type(6) {
+    animation-delay: 6.6s, 7.6s;
+}
+
+/* ==========================================
+   ROYAL SCROLL — REAL HORIZONTAL UNROLL
+========================================== */
+
+#skills .guna-treasure-map {
+    position: relative;
+    overflow: hidden !important;
+    background: #49331f !important;
+}
+
+/* The actual parchment sheet */
+
+#skills .guna-treasure-map::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        repeating-linear-gradient(
+            8deg,
+            transparent 0 6px,
+            rgba(100, 65, 25, .06) 7px,
+            transparent 9px 14px
+        ),
+        radial-gradient(
+            ellipse at center,
+            #f4e3bd,
+            #d7b985 75%,
+            #a87b43
+        );
+
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+#skills .guna-treasure-map.map-open::before {
+    animation: royalUnrollPaper 3.5s cubic-bezier(.55,.05,.25,1) forwards;
+}
+
+@keyframes royalUnrollPaper {
+    0% {
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+    100% {
+        transform: scaleX(1);
+        transform-origin: left center;
+    }
+}
+
+/* Wooden roller moving left to right */
+
+#skills .guna-treasure-map::after {
+    content: "";
+    position: absolute;
+    top: -5px;
+    bottom: -5px;
+    left: 0;
+    width: 42px;
+    z-index: 5;
+    pointer-events: none;
+
+    border-radius: 25px;
+
+    background: linear-gradient(
+        90deg,
+        #38200e,
+        #98642d,
+        #f0cf8a,
+        #8a5726,
+        #321b0a
+    );
+
+    box-shadow:
+        0 0 15px rgba(0,0,0,.55),
+        inset 3px 0 5px rgba(255,230,170,.5);
+
+    opacity: 0;
+}
+
+#skills .guna-treasure-map.map-open::after {
+    opacity: 1;
+    animation: royalRollMove 3.5s cubic-bezier(.55,.05,.25,1) forwards;
+}
+
+@keyframes royalRollMove {
+    from { left: 0; }
+    to { left: calc(100% - 42px); }
+}
+
+/* Keep map content above the parchment */
+
+#skills .guna-map-route,
+#skills .guna-treasure-map > [data-flip-card] {
+    position: relative;
+    z-index: 2;
+}
+#skills .guna-treasure-map button {
+    min-height: 32px !important;
+    height: 32px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+}
+#skills .guna-treasure-map {
+    padding-bottom: 1cm !important;
+    margin-bottom: 0 !important;
+}
+/* ===== GUNA.DEV PAPER ROCKET ===== */
+
+#contact {
+    position: relative;
+}
+.guna-paper-rocket {
+    position: absolute;
+    top: 15%;
+    left: 5%;
+    width: 65px;
+    height: 42px;
+    z-index: 5;
+    pointer-events: none;
+    animation: paperRocketFly 14s ease-in-out infinite;
+}
+
+@keyframes paperRocketFly {
+    0% {
+        left: 5%;
+        top: 15%;
+        transform: rotate(0deg);
+    }
+    20% {
+        left: 75%;
+        top: 10%;
+        transform: rotate(20deg);
+    }
+    40% {
+        left: 82%;
+        top: 65%;
+        transform: rotate(90deg);
+    }
+    60% {
+        left: 45%;
+        top: 78%;
+        transform: rotate(180deg);
+    }
+    80% {
+        left: 5%;
+        top: 55%;
+        transform: rotate(250deg);
+    }
+    100% {
+        left: 5%;
+        top: 15%;
+        transform: rotate(360deg);
+    }
+}
+.guna-paper-rocket::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        145deg,
+        #fff8df,
+        #d9c79e 65%,
+        #b99a62
+    );
+    clip-path: polygon(
+        0 35%,
+        72% 35%,
+        100% 50%,
+        72% 65%,
+        0 65%,
+        18% 50%
+    );
+    filter: drop-shadow(0 3px 4px #0005);
+}
+
+.guna-paper-rocket::after {
+    content: "";
+    position: absolute;
+    left: 15px;
+    top: 10px;
+    width: 25px;
+    height: 20px;
+    border-top: 1px solid #a58a58;
+    border-bottom: 1px solid #a58a58;
+    transform: skewY(-12deg);
+}
+
+@keyframes paperRocketFly {
+    0% {
+        left: 3%;
+        transform: scaleX(1) translateY(0);
+    }
+    24% {
+        transform: scaleX(1) translateY(-22px);
+    }
+    48% {
+        left: 88%;
+        transform: scaleX(1) translateY(0);
+    }
+    50% {
+        left: 88%;
+        transform: scaleX(-1) translateY(0);
+    }
+    74% {
+        transform: scaleX(-1) translateY(-22px);
+    }
+    98% {
+        left: 3%;
+        transform: scaleX(-1) translateY(0);
+    }
+    100% {
+        left: 3%;
+        transform: scaleX(1) translateY(0);
+    }
+}
+/* GUNA.DEV — FIX SKILLS BOTTOM GAP */
+
+/* Space below the skill cards */
+main > section#skills.section.skills-section {
+    padding-bottom: 10px !important;
+    margin-bottom: 0 !important;
+}
+
+/* Remove extra space below the cards/map */
+#skills .skills-grid,
+#skills .guna-treasure-map {
+    margin-bottom: 0 !important;
+}
+
+/* Reduce the next section's top spacing */
+main > section#projects.section.projects-section {
+    padding-top: 28px !important;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    main > section#skills.section.skills-section {
+        padding-bottom: 10px !important;
+    }
+
+    main > section#projects.section.projects-section {
+        padding-top: 28px !important;
+    }
+}
+
+/* ==========================================
+   GUNA.DEV — COMPACT SPACING FOR ALL SECTIONS
+========================================== */
+
+/* Desktop: reduce top and bottom space */
+main > section.section:not(.hero) {
+    padding-top: 55px !important;
+    padding-bottom: 55px !important;
+}
+
+/* Contact section */
+main > section#contact.contact-section {
+    padding-top: 55px !important;
+    padding-bottom: 55px !important;
+}
+
+/* Quote section */
+main > section.quote-section {
+    padding-top: 55px !important;
+    padding-bottom: 55px !important;
+}
+
+/* Reduce gap below section headings */
+.section-heading {
+    margin-bottom: 25px !important;
+}
+
+/* Mobile: tighter spacing */
+@media (max-width: 680px) {
+    main > section.section:not(.hero) {
+        padding-top: 38px !important;
+        padding-bottom: 38px !important;
+    }
+
+    main > section#contact.contact-section {
+        padding-top: 38px !important;
+        padding-bottom: 38px !important;
+    }
+
+    main > section.quote-section {
+        padding-top: 38px !important;
+        padding-bottom: 38px !important;
+    }
+
+    .section-heading {
+        margin-bottom: 22px !important;
+    }
+}
+
+/* ===== SKILLS MAP — REDUCE HEIGHT ONLY ===== */
+
+#skills .guna-treasure-map {
+    grid-template-rows: repeat(2, minmax(130px, auto)) !important;
+    row-gap: 45px !important;
+    padding-top: 30px !important;
+    padding-bottom: 30px !important;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    #skills .guna-treasure-map {
+        grid-template-rows: repeat(6, minmax(110px, auto)) !important;
+        row-gap: 20px !important;
+        padding-top: 20px !important;
+        padding-bottom: 20px !important;
+    }
+}
+
+/* ===== PAPER ROCKET — FULL CONTACT SECTION FLIGHT ===== */
+
+#contact {
+    position: relative !important;
+    overflow: hidden;
+}
+
+#contact .guna-paper-rocket {
+    position: absolute !important;
+    left: 5%;
+    top: 8%;
+    width: 65px;
+    height: 42px;
+    z-index: 20;
+    pointer-events: none;
+    animation: paperRocketFly 16s linear infinite !important;
+}
+
+/* Full clockwise rectangular flight */
+@keyframes paperRocketFly {
+    /* Top: left to right */
+    0% {
+        left: 5%;
+        top: 8%;
+        transform: rotate(0deg);
+    }
+
+    /* Right: top to bottom */
+    25% {
+        left: calc(100% - 75px);
+        top: 8%;
+        transform: rotate(90deg);
+    }
+
+    /* Bottom: right to left */
+    50% {
+        left: calc(100% - 75px);
+        top: calc(100% - 55px);
+        transform: rotate(180deg);
+    }
+
+    /* Left: bottom to top */
+    75% {
+        left: 5%;
+        top: calc(100% - 55px);
+        transform: rotate(270deg);
+    }
+
+    100% {
+        left: 5%;
+        top: 8%;
+        transform: rotate(360deg);
+    }
+}
+
+/* ===== GUNA PAPER JET — 2D FOLDED PAPER DESIGN ===== */
+
+#contact {
+    position: relative !important;
+    overflow: hidden;
+}
+
+.guna-paper-rocket {
+    position: absolute;
+    width: 66px;
+    height: 42px;
+    left: 5%;
+    top: 8%;
+    z-index: 50;
+    pointer-events: none;
+    transform-origin: center;
+    animation: paperJetOrbit 16s linear infinite;
+    filter: drop-shadow(0 4px 4px #0005);
+}
+
+.guna-paper-rocket::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #fffdf0, #d8c18b 65%, #a8874c);
+    clip-path: polygon(0 42%, 100% 50%, 0 58%, 22% 50%);
+}
+
+.guna-paper-rocket::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 15px;
+    width: 43px;
+    height: 13px;
+    background: linear-gradient(90deg, #e9d9ae, #fff9e7);
+    clip-path: polygon(0 50%, 100% 0, 76% 50%, 100% 100%);
+}
+
+.guna-paper-rocket .jet-wing {
+    position: absolute;
+    left: 20px;
+    top: 2px;
+    width: 35px;
+    height: 23px;
+    background: linear-gradient(135deg, #fff8df, #bd9b5d);
+    clip-path: polygon(0 100%, 100% 0, 65% 100%);
+}
+
+.guna-paper-rocket .jet-tail {
+    position: absolute;
+    left: 4px;
+    top: 12px;
+    width: 23px;
+    height: 19px;
+    background: #b38d4c;
+    clip-path: polygon(0 0, 100% 50%, 0 100%, 30% 50%);
+}
+
+.guna-paper-rocket .jet-flame {
+    position: absolute;
+    left: -12px;
+    top: 17px;
+    width: 18px;
+    height: 9px;
+    background: linear-gradient(90deg, transparent, #e9a33b, #fff1b5);
+    clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+
+/* Clockwise flight around contact */
+@keyframes paperJetOrbit {
+    0% {
+        left: 5%;
+        top: 8%;
+        transform: rotate(0deg);
+    }
+    25% {
+        left: calc(100% - 78px);
+        top: 8%;
+        transform: rotate(90deg);
+    }
+    50% {
+        left: calc(100% - 78px);
+        top: calc(100% - 55px);
+        transform: rotate(180deg);
+    }
+    75% {
+        left: 5%;
+        top: calc(100% - 55px);
+        transform: rotate(270deg);
+    }
+    100% {
+        left: 5%;
+        top: 8%;
+        transform: rotate(360deg);
+    }
+}
+
+/* Click launch mode */
+.guna-paper-rocket.rocket-launching {
+    position: fixed !important;
+    z-index: 99999 !important;
+    animation: none !important;
+    transition: left .85s cubic-bezier(.2,.8,.2,1),
+                top .85s cubic-bezier(.2,.8,.2,1),
+                transform .85s ease !important;
+}
+
+/* ===== GUNA.DEV — MOBILE CONTACT RESPONSIVE ===== */
+
+@media screen and (max-width: 680px) {
+
+    /* Contact section spacing */
+    #contact {
+        position: relative !important;
+        overflow: hidden !important;
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+        box-sizing: border-box;
+    }
+
+    /* Contact content stays above decoration */
+    #contact .contact-info,
+    #contact .contact-socials,
+    #contact h2,
+    #contact h3,
+    #contact p {
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Social cards */
+    #contact .contact-socials {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: stretch;
+        gap: 12px;
+        margin: 25px auto;
+    }
+
+    #contact .contact-socials a {
+        width: min(42vw, 135px);
+        min-height: 78px;
+        box-sizing: border-box;
+        padding: 12px 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    #contact .contact-socials a span {
+        font-size: 23px;
+    }
+
+    #contact .contact-socials a small {
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    /* Small paper jet on mobile */
+    #contact .guna-paper-rocket {
+        width: 48px !important;
+        height: 32px !important;
+        z-index: 50;
+    }
+
+    /* Keep flight path inside mobile section */
+    #contact .guna-paper-rocket:not(.rocket-launching) {
+        animation-name: paperJetOrbit !important;
+        animation-duration: 20s !important;
+    }
+
+    /* Keep click-to-link animation smooth */
+    #contact .guna-paper-rocket.rocket-launching {
+        width: 48px !important;
+        height: 32px !important;
+        transition:
+            left .9s cubic-bezier(.2,.8,.2,1),
+            top .9s cubic-bezier(.2,.8,.2,1),
+            transform .9s ease !important;
+    }
+}
+
+/* Very small phones */
+@media screen and (max-width: 380px) {
+
+    #contact {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    #contact .contact-socials {
+        gap: 9px;
+    }
+
+    #contact .contact-socials a {
+        width: min(43vw, 125px);
+        min-height: 72px;
+        padding: 10px 5px;
+    }
+}
+
+/* =========================================
+   GUNA.DEV — EDUCATION MOBILE FIX
+   Desktop design remains unchanged
+========================================= */
+
+@media screen and (max-width: 680px) {
+
+    #education {
+        position: relative !important;
+        overflow: hidden !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    /* Education heading */
+    #education .section-heading {
+        position: relative;
+        z-index: 2;
+    }
+
+    #education .section-heading h2 {
+        font-size: 30px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Separate car lane */
+    #education #movingCar {
+        position: absolute !important;
+        top: 0 !important;
+        left: 5px !important;
+        right: auto !important;
+        width: 42px !important;
+        height: 100% !important;
+        z-index: 1 !important;
+    }
+
+    #education .education-road {
+        position: absolute !important;
+        top: 0 !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        width: 32px !important;
+        height: 100% !important;
+    }
+
+    /* Smaller car, same animation */
+    #education .top-road-car {
+        width: 43px !important;
+        height: 80px !important;
+        transform: translateX(-50%) scale(0.78) !important;
+        transform-origin: top center;
+    }
+
+    /* Keep education content away from car */
+    #education .education-layout {
+        position: relative !important;
+        z-index: 2 !important;
+        width: calc(100% - 48px) !important;
+        margin-left: 48px !important;
+    }
+
+    #education .timeline {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 18px 0 !important;
+        gap: 16px !important;
+    }
+
+    /* Each education entry separately */
+    #education .education-row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 10px !important;
+        padding: 0 !important;
+        margin: 0 0 16px !important;
+    }
+
+    /* Compact education cards */
+    #education .timeline-card {
+        display: flex !important;
+        align-items: flex-start !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        gap: 10px !important;
+        padding: 12px 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    #education .education-logo {
+        width: 38px !important;
+        height: 38px !important;
+        flex: 0 0 38px !important;
+        object-fit: contain !important;
+    }
+
+    #education .education-copy {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    #education .timeline-label {
+        font-size: 9px !important;
+        letter-spacing: 1px !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 15px !important;
+        line-height: 1.35 !important;
+        margin: 4px 0 !important;
+        overflow-wrap: anywhere;
+    }
+
+    #education .timeline-card p {
+        font-size: 11px !important;
+        line-height: 1.45 !important;
+        overflow-wrap: anywhere;
+    }
+
+    #education .timeline-bottom {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 5px !important;
+        font-size: 9px !important;
+    }
+
+    #education .timeline-bottom strong {
+        font-size: 18px !important;
+    }
+
+    /* Photo separately below each card */
+    #education .education-photo {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+    }
+
+    #education .education-photo img {
+        display: block;
+        width: 100% !important;
+        height: 115px !important;
+        object-fit: cover !important;
+        border-radius: 9px;
+    }
+
+    #education .education-photo figcaption {
+        font-size: 8px !important;
+        line-height: 1.4 !important;
+        margin-top: 5px;
+        overflow-wrap: anywhere;
+    }
+
+    #education .education-footnote {
+        position: relative;
+        z-index: 2;
+        margin-left: 48px !important;
+        font-size: 10px !important;
+    }
+}
+
+/* Extra-small mobile screens */
+@media screen and (max-width: 380px) {
+
+    #education .education-layout {
+        width: calc(100% - 43px) !important;
+        margin-left: 43px !important;
+    }
+
+    #education #movingCar {
+        width: 36px !important;
+    }
+
+    #education .timeline-card {
+        padding: 10px 8px !important;
+        gap: 8px !important;
+    }
+
+    #education .education-logo {
+        width: 33px !important;
+        height: 33px !important;
+        flex-basis: 33px !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 14px !important;
+    }
+}
+
+/* ==========================================
+   GUNA.DEV — FINAL EDUCATION MOBILE LAYOUT
+   Desktop remains completely unchanged
+========================================== */
+
+@media screen and (max-width: 680px) {
+
+    /* Education section */
+    #education {
+        position: relative !important;
+        overflow: hidden !important;
+        padding-left: 15px !important;
+        padding-right: 15px !important;
+    }
+
+    #education .section-heading h2 {
+        font-size: clamp(27px, 7vw, 32px) !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Hide old decorative road.
+       Use the actual animated road instead. */
+    #education::before {
+        display: none !important;
+    }
+
+    /* Keep car in its own left lane */
+    #education #movingCar {
+        position: absolute !important;
+        left: 3px !important;
+        right: auto !important;
+        top: 185px !important;
+        bottom: 15px !important;
+        width: 40px !important;
+        height: auto !important;
+        transform: none !important;
+        z-index: 10 !important;
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: none !important;
+    }
+
+    #education .education-road {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 40px !important;
+        height: 100% !important;
+    }
+
+    #education .top-road-car {
+        transform: translateX(-50%) scale(.72) !important;
+        transform-origin: top center !important;
+    }
+
+    /* Content starts after the car lane */
+    #education .education-layout {
+        display: block !important;
+        width: 100% !important;
+        padding-left: 48px !important;
+        box-sizing: border-box !important;
+    }
+
+    #education .timeline {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 20px 0 !important;
+        padding: 0 0 0 19px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* One education item at a time */
+    #education .education-row,
+    #education .timeline-item {
+        position: relative !important;
+        display: flex !important;
+        flex-direction: column !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        left: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 12px 0 !important;
+        margin: 0 0 12px !important;
+        gap: 9px !important;
+        text-align: left !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Keep timeline line and markers aligned */
+    #education .timeline::before,
+    #education .timeline::after {
+        left: 8px !important;
+    }
+
+    #education .timeline-marker,
+    #education .timeline-item:nth-child(even) .timeline-marker {
+        left: -19px !important;
+        width: 13px !important;
+        height: 13px !important;
+    }
+
+    #education .education-row::after {
+        display: none !important;
+    }
+
+    /* Compact education card */
+    #education .timeline-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        min-height: auto !important;
+        padding: 11px 9px !important;
+        gap: 9px !important;
+        box-sizing: border-box !important;
+    }
+
+    #education .education-logo {
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        height: 34px !important;
+        object-fit: contain !important;
+    }
+
+    #education .education-copy {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+    }
+
+    #education .timeline-label {
+        font-size: 8px !important;
+        letter-spacing: .8px !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 13px !important;
+        line-height: 1.35 !important;
+        margin: 4px 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 10px !important;
+        line-height: 1.45 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #education .timeline-bottom {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        gap: 5px !important;
+        font-size: 8px !important;
+    }
+
+    #education .timeline-bottom strong {
+        font-size: 17px !important;
+    }
+
+    /* Photo below its own education card */
+    #education .education-photo {
+        position: relative !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 105px !important;
+        height: 105px !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    #education .education-photo img {
+        display: block !important;
+        width: 100% !important;
+        height: 105px !important;
+        min-height: 105px !important;
+        object-fit: cover !important;
+    }
+
+    #education .education-photo figcaption {
+        font-size: 7px !important;
+        padding: 6px !important;
+        line-height: 1.3 !important;
+    }
+
+    #education .education-footnote {
+        margin-left: 48px !important;
+        font-size: 11px !important;
+    }
+}
+
+/* =========================================
+   GUNA.DEV - EDUCATION MOBILE FINAL OVERRIDE
+   Based on actual index.html structure
+========================================= */
+
+@media screen and (max-width: 680px) {
+
+    #education {
+        position: relative !important;
+        overflow: hidden !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    /* Heading */
+    #education .section-heading {
+        position: relative;
+        z-index: 2;
+    }
+
+    #education .section-heading h2 {
+        font-size: 29px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* Car road - separate left lane */
+    #education #movingCar {
+        position: absolute !important;
+        top: 0 !important;
+        left: 5px !important;
+        right: auto !important;
+        bottom: 0 !important;
+        width: 38px !important;
+        height: auto !important;
+        z-index: 3 !important;
+        pointer-events: none !important;
+        overflow: visible !important;
+    }
+
+    #education .education-road {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 38px !important;
+        height: 100% !important;
+        transform: none !important;
+        border-radius: 12px !important;
+    }
+
+    #education .road-line {
+        height: 100% !important;
+    }
+
+    #education .top-road-car {
+        transform: translateX(-50%) scale(.72);
+        transform-origin: top center;
+    }
+
+    /* Content stays away from road */
+    #education .education-layout {
+        display: block !important;
+        width: 100% !important;
+        padding-left: 48px !important;
+        box-sizing: border-box !important;
+    }
+
+    #education .timeline {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 20px 0 !important;
+        padding: 0 !important;
+        gap: 17px !important;
+    }
+
+    /* Card and photo remain separate */
+    #education .education-row {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        align-items: stretch !important;
+        gap: 7px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        position: relative !important;
+    }
+
+    /* Remove middle divider */
+    #education .education-row::after {
+        display: none !important;
+    }
+
+    /* Education card */
+    #education .timeline-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        gap: 7px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 155px !important;
+        padding: 9px 7px !important;
+        border-radius: 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    #education .education-logo {
+        flex: 0 0 30px !important;
+        width: 30px !important;
+        height: 30px !important;
+        object-fit: contain !important;
+    }
+
+    #education .education-copy {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    #education .timeline-label {
+        font-size: 7px !important;
+        line-height: 1.3 !important;
+        letter-spacing: .5px !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 11px !important;
+        line-height: 1.35 !important;
+        margin: 5px 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 9px !important;
+        line-height: 1.4 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #education .timeline-bottom {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+        margin-top: 7px !important;
+        padding-top: 6px !important;
+        font-size: 8px !important;
+    }
+
+    #education .timeline-bottom strong {
+        font-size: 16px !important;
+    }
+
+    /* Campus photo */
+    #education .education-photo {
+        position: relative !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 155px !important;
+        min-height: 155px !important;
+        margin: 0 !important;
+        border-radius: 10px !important;
+        overflow: hidden !important;
+    }
+
+    #education .education-photo img {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 0 !important;
+        object-fit: cover !important;
+    }
+
+    #education .education-photo figcaption {
+        padding: 5px !important;
+        font-size: 6px !important;
+        line-height: 1.3 !important;
+    }
+
+    #education .education-footnote {
+        margin-left: 48px !important;
+        font-size: 11px !important;
+    }
+}
+
+/* Very narrow phones */
+@media screen and (max-width: 360px) {
+
+    #education .education-layout {
+        padding-left: 43px !important;
+    }
+
+    #education #movingCar,
+    #education .education-road {
+        width: 34px !important;
+    }
+
+    #education .education-row {
+        gap: 5px !important;
+    }
+
+    #education .timeline-card,
+    #education .education-photo {
+        min-height: 145px !important;
+        height: 145px !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 10px !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 8px !important;
+    }
+}
+
+@media screen and (max-width: 680px) {
+
+    /* Equal two-column layout */
+    #education .education-row {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        align-items: stretch !important;
+        gap: 9px !important;
+        width: 100% !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 0 18px !important;
+    }
+
+    /* Both boxes - same shape and height */
+    #education .timeline-card,
+    #education .education-photo {
+        width: 100% !important;
+        min-width: 0 !important;
+        height: 100% !important;
+        min-height: 210px !important;
+        box-sizing: border-box !important;
+        border-radius: 12px !important;
+        overflow: hidden !important;
+    }
+
+    /* Text card */
+    #education .timeline-card {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
+        gap: 7px !important;
+        padding: 10px 8px !important;
+    }
+
+    #education .education-logo {
+        flex: 0 0 30px !important;
+        width: 30px !important;
+        height: 30px !important;
+        object-fit: contain !important;
+    }
+
+    #education .education-copy {
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        width: auto !important;
+    }
+
+    #education .timeline-label {
+        display: block !important;
+        font-size: 8px !important;
+        line-height: 1.4 !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 12px !important;
+        line-height: 1.4 !important;
+        margin: 6px 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #education .timeline-bottom {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 5px !important;
+        font-size: 9px !important;
+        margin-top: 9px !important;
+    }
+
+    #education .timeline-bottom strong {
+        font-size: 17px !important;
+    }
+
+    /* Photo box */
+    #education .education-photo {
+        position: relative !important;
+        margin: 0 !important;
+        min-height: 210px !important;
+    }
+
+    #education .education-photo img {
+        display: block !important;
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 210px !important;
+        object-fit: cover !important;
+    }
+
+    #education .education-photo figcaption {
+        font-size: 7px !important;
+        line-height: 1.4 !important;
+        padding: 7px !important;
+    }
+
+    /* Keep the education content visible */
+    #education .education-row,
+    #education .timeline-card,
+    #education .education-copy,
+    #education .education-photo {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    #education .education-row {
+        gap: 6px !important;
+    }
+
+    #education .timeline-card {
+        padding: 8px 6px !important;
+        gap: 5px !important;
+    }
+
+    #education .education-logo {
+        flex-basis: 25px !important;
+        width: 25px !important;
+        height: 25px !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 11px !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 9px !important;
+    }
+}
+
+/* ===== EDUCATION MOBILE FINAL POSITION FIX ===== */
+@media (max-width: 650px) {
+
+    /* Education boxes - car pakkathula neat-a align */
+    #education .timeline {
+        width: calc(100% - 12px) !important;
+        margin-left: 0 !important;
+        margin-right: auto !important;
+    }
+
+    #education .education-row {
+        width: 100% !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    /* Road-ai movingCar area-kulla correct-a position sei */
+    #education #movingCar {
+        right: 12px !important;
+        left: auto !important;
+        width: 52px !important;
+    }
+
+    #education .education-road {
+        left: 50% !important;
+        width: 42px !important;
+        transform: translateX(-50%) !important;
+    }
+
+    /* Bottom text visible-a irukkanum */
+    #education .education-footnote {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        position: relative !important;
+        z-index: 60 !important;
+        width: 100% !important;
+        margin: 22px 0 0 !important;
+        padding: 0 8px 12px !important;
+        justify-content: center !important;
+        text-align: center !important;
+        color: #ffda83 !important;
+        font-size: 15px !important;
+        line-height: 1.5 !important;
+    }
+
+    #education .education-footnote span {
+        color: #f2c14e !important;
+        font-size: 18px !important;
+    }
+}
+
+/* ===== EDUCATION: MOBILE ONLY — DESKTOP DESIGN PRESERVED ===== */
+
+@media (max-width: 650px) {
+
+    /* Car-ku pakkathula education boxes */
+    #education .timeline {
+        width: calc(100% - 60px) !important;
+        max-width: none !important;
+        margin: 35px 0 0 60px !important;
+        padding: 0 !important;
+        gap: 18px !important;
+    }
+
+    /* Desktop-la irukkira same two-box layout */
+    #education .education-row {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        width: 100% !important;
+        gap: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        align-items: stretch !important;
+    }
+
+    /* Details box — mobile size only */
+    #education .timeline-card {
+        min-width: 0 !important;
+        min-height: 180px !important;
+        padding: 12px 9px !important;
+        gap: 7px !important;
+    }
+
+    #education .education-logo {
+        width: 38px !important;
+        height: 38px !important;
+        flex-basis: 38px !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 15px !important;
+        line-height: 1.35 !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+    }
+
+    #education .timeline-bottom {
+        font-size: 9px !important;
+    }
+
+    #education .timeline-bottom strong {
+        font-size: 18px !important;
+    }
+
+    /* Image box — same shape and alignment */
+    #education .education-photo {
+        min-width: 0 !important;
+        min-height: 180px !important;
+        height: 100% !important;
+    }
+
+    #education .education-photo figcaption {
+        font-size: 7px !important;
+        padding: 7px !important;
+    }
+
+    /* Car position — existing animation preserved */
+    #education #movingCar {
+        left: 8px !important;
+        width: 46px !important;
+    }
+
+    #education .education-road {
+        width: 46px !important;
+    }
+
+    /* Bottom text visible */
+    #education .education-footnote {
+        display: flex !important;
+        position: relative !important;
+        z-index: 60 !important;
+        width: 100% !important;
+        justify-content: center !important;
+        text-align: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        margin: 22px 0 15px !important;
+        padding: 0 8px !important;
+        font-size: 15px !important;
+    }
+
+    #education .education-footnote span {
+        font-size: 18px !important;
+    }
+}
+
+/* =========================================
+   GUNA.DEV - EDUCATION MOBILE FINAL FIX
+   Desktop design remains unchanged
+========================================= */
+
+@media (max-width: 650px) {
+
+    /* Reserve a separate narrow lane for the car */
+    #education .education-layout {
+        width: calc(100% - 42px) !important;
+        margin-left: 42px !important;
+    }
+
+    #education .timeline {
+        width: 100% !important;
+        margin: 25px 0 !important;
+        gap: 18px !important;
+    }
+
+    /* Keep the desktop two-column arrangement */
+    #education .education-row {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        gap: 0 !important;
+        width: 100% !important;
+        align-items: stretch !important;
+    }
+
+    /* Smaller education card */
+    #education .timeline-card {
+        min-width: 0 !important;
+        min-height: 155px !important;
+        padding: 10px 8px !important;
+        gap: 6px !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        justify-content: center !important;
+        border-radius: 9px 0 0 9px !important;
+    }
+
+    #education .education-logo {
+        width: 30px !important;
+        height: 30px !important;
+        flex: 0 0 30px !important;
+    }
+
+    #education .education-copy {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    #education .timeline-label {
+        font-size: 8px !important;
+        line-height: 1.4 !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+        margin: 5px 0 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 9px !important;
+        line-height: 1.5 !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #education .timeline-bottom {
+        margin-top: 8px !important;
+        padding-top: 7px !important;
+        gap: 4px !important;
+        flex-wrap: wrap !important;
+        font-size: 8px !important;
+    }
+
+    #education .timeline-bottom span {
+        font-size: 8px !important;
+    }
+
+    #education .timeline-bottom strong {
+        font-size: 17px !important;
+    }
+
+    /* Keep each campus photo separate */
+    #education .education-photo {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 155px !important;
+        height: 100% !important;
+        border-radius: 0 9px 9px 0 !important;
+    }
+
+    #education .education-photo img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+    }
+
+    #education .education-photo figcaption {
+        font-size: 6px !important;
+        line-height: 1.4 !important;
+        padding: 5px 3px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    /* Smaller car and road on mobile */
+    #education #movingCar {
+        left: 2px !important;
+        right: auto !important;
+        width: 36px !important;
+        height: 75% !important;
+        top: 190px !important;
+    }
+
+    #education .education-road {
+        width: 36px !important;
+        height: 100% !important;
+    }
+
+    #education .top-road-car {
+        width: 30px !important;
+        height: 58px !important;
+        transform: translateX(-50%) scale(.75) !important;
+        transform-origin: top center !important;
+    }
+
+    #education .road-line {
+        height: 100% !important;
+    }
+
+    #education .education-footnote {
+        font-size: 13px !important;
+        margin-left: 42px !important;
+    }
+}
+
+/* =====================================
+   GUNA.DEV - SKILLS MOBILE 2x3 GRID
+   Desktop layout unchanged
+===================================== */
+
+@media (max-width: 650px) {
+
+    #skills .skills-grid,
+    #skills .skill-grid,
+    #skills .skills-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+    }
+
+    #skills .skill-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 170px !important;
+    }
+
+}
+/* SKILLS - MOBILE 2 CARDS PER ROW */
+@media (max-width: 650px) {
+    #skills .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 14px !important;
+    }
+
+    #skills .skill-card {
+        min-width: 0;
+        width: 100%;
+    }
+}
+/* FORCE 2 SKILL CARDS PER ROW ON ALL MOBILES */
+@media (max-width: 650px) {
+    #skills .skills-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    #skills .skill-card {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+}
+
+/* =========================================
+   GUNA.DEV - FORCE 2 SKILL CARDS ON MOBILE
+   Desktop layout remains unchanged
+========================================= */
+
+@media screen and (max-width: 650px) {
+
+    #skills.skills-section .skills-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 2fr)) !important;
+        grid-auto-flow: row !important;
+        width: 100% !important;
+        gap: 12px !important;
+    }
+
+    #skills.skills-section .skills-grid > .skill-card {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+}
+
+/* FINAL MOBILE SKILLS GRID FIX */
+@media (max-width: 320px) {
+    body #skills .skills-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 2fr)) !important;
+        grid-auto-flow: row !important;
+        gap: 12px !important;
+    }
+
+    body #skills .skills-grid > .skill-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        margin: 0 !important;
+    }
+}
+
+/* =========================================
+   GUNA.DEV — FINAL MOBILE LAYOUT
+   Desktop design is not changed
+========================================= */
+
+@media screen and (max-width: 680px) {
+
+    html, body {
+        max-width: 100%;
+        overflow-x: hidden !important;
+    }
+
+    /* HEADER */
+    .site-header {
+        width: 100%;
+        padding: 0 5%;
+    }
+
+    /* HERO */
+    #home.hero,
+    .hero {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 24px !important;
+        min-height: auto !important;
+        padding: 65px 6% 85px !important;
+    }
+
+    .hero-content,
+    .hero-visual {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 11vw, 62px) !important;
+        line-height: 1.08 !important;
+        overflow-wrap: anywhere;
+    }
+
+    .hero-description {
+        max-width: 100% !important;
+    }
+
+    .hero-visual {
+        min-height: 340px !important;
+        overflow: hidden;
+    }
+
+    .profile-frame {
+        width: min(245px, 68%) !important;
+    }
+
+    .orbit-one {
+        width: 280px !important;
+        height: 280px !important;
+    }
+
+    .orbit-two {
+        width: 230px !important;
+        height: 310px !important;
+    }
+
+    /* ALL SECTIONS */
+    body .section {
+        width: 100% !important;
+        padding: 65px 6% !important;
+    }
+
+    .section-heading h2,
+    .contact-panel h2 {
+        font-size: clamp(32px, 9vw, 42px) !important;
+        line-height: 1.2 !important;
+    }
+
+    /* ABOUT */
+    #about .about-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 25px !important;
+    }
+
+    #about .about-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #about .stat-card {
+        min-width: 0 !important;
+        padding: 16px 12px !important;
+    }
+
+    /* EDUCATION — SEPARATE CAR LANE */
+    #education .education-layout {
+        display: grid !important;
+        grid-template-columns: 38px minmax(0, 1fr) !important;
+        gap: 10px !important;
+        width: 100% !important;
+        margin: 0 !important;
+        align-items: start !important;
+    }
+
+    #education .education-road {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        position: relative !important;
+        left: auto !important;
+        right: auto !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        transform: none !important;
+    }
+
+    #education #movingCar {
+        left: 0 !important;
+        right: auto !important;
+        width: 36px !important;
+        max-width: 36px !important;
+    }
+
+    #education .timeline {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0 !important;
+        min-width: 0 !important;
+    }
+
+    #education .education-row {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        width: 100% !important;
+        gap: 0 !important;
+        margin: 0 0 16px !important;
+        align-items: stretch !important;
+    }
+
+    #education .timeline-card {
+        min-width: 0 !important;
+        min-height: 150px !important;
+        padding: 10px 8px !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 12px !important;
+        line-height: 1.35 !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 9px !important;
+        line-height: 1.5 !important;
+    }
+
+    #education .education-photo {
+        min-width: 0 !important;
+        min-height: 150px !important;
+        height: 100% !important;
+    }
+
+    #education .education-photo img {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 150px !important;
+        object-fit: cover !important;
+    }
+
+    #education .education-footnote {
+        width: 100% !important;
+        margin: 18px 0 0 !important;
+        text-align: center !important;
+    }
+
+    /* SKILLS — TWO COLUMNS, THREE ROWS */
+    body #skills .skills-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-flow: row !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    body #skills .skills-grid > .skill-card {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 165px !important;
+        padding: 16px 12px !important;
+        margin: 0 !important;
+    }
+
+    #skills .skill-icon {
+        width: 38px !important;
+        height: 38px !important;
+        margin-bottom: 15px !important;
+    }
+
+    #skills .skill-card img {
+        display: block !important;
+        max-width: 42px !important;
+        max-height: 42px !important;
+        width: auto !important;
+        height: auto !important;
+        object-fit: contain !important;
+    }
+
+    #skills .skill-card h3 {
+        font-size: 17px !important;
+    }
+
+    #skills .skill-card p {
+        font-size: 10px !important;
+        line-height: 1.6 !important;
+    }
+
+    /* PROJECTS */
+    #projects .projects-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 18px !important;
+    }
+
+    #projects .project-card {
+        width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    #projects .project-art {
+        height: 220px !important;
+    }
+
+    #projects .project-info h3 {
+        font-size: 21px !important;
+    }
+
+    /* QUOTE */
+    .quote-section {
+        padding: 65px 6% !important;
+    }
+
+    .quote-text {
+        font-size: clamp(25px, 7vw, 36px) !important;
+    }
+
+    /* CONTACT */
+    #contact .contact-panel {
+        padding: 42px 20px !important;
+        width: 100% !important;
+    }
+
+    #contact .contact-copy {
+        max-width: 100% !important;
+    }
+
+    /* FOOTER */
+    .site-footer {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 14px !important;
+        padding: 24px 6% !important;
+    }
+
+    /* NO MOUSE-FOLLOW EFFECT ON TOUCH */
+    .cursor-glow {
+        display: none !important;
+    }
+
+    .tilt-card {
+        transform: none !important;
+    }
+}
+
+/* SMALL PHONES */
+@media screen and (max-width: 380px) {
+
+    body .section {
+        padding-left: 5% !important;
+        padding-right: 5% !important;
+    }
+
+    body #skills .skills-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    #education .education-row {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    }
+
+    #education .timeline-card {
+        padding: 8px 6px !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 11px !important;
+    }
+
+    #education .timeline-card p {
+        font-size: 8px !important;
+    }
+
+    .hero-actions {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .hero-actions .button {
+        width: 100% !important;
+    }
+}
+/* ==========================================
+   GUNA.DEV — COMPLETE MOBILE RESPONSIVE
+   Desktop design remains unchanged
+========================================== */
+
+@media screen and (max-width: 680px) {
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden !important;
+    }
+
+    body {
+        position: relative;
+        touch-action: pan-y;
+    }
+
+    main,
+    main > section {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .section {
+        padding: 76px 18px !important;
+        overflow-x: clip;
+    }
+
+    .section-heading h2 {
+        font-size: clamp(27px, 7vw, 34px) !important;
+        line-height: 1.2 !important;
+    }
+
+    p,
+    h1,
+    h2,
+    h3,
+    a,
+    span {
+        overflow-wrap: break-word;
+    }
+
+    /* HEADER */
+    .site-header {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: auto !important;
+        height: auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 30px !important;
+        padding: 100px 20px 65px !important;
+    }
+
+    .hero-content,
+    .hero-visual {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        margin: 0 auto !important;
+    }
+
+    .hero-visual {
+        min-height: 300px !important;
+    }
+
+    .profile-frame {
+        width: min(75vw, 280px) !important;
+        max-width: 100% !important;
+        margin: auto !important;
+    }
+
+    /* EDUCATION */
+    #education {
+        position: relative !important;
+        overflow: hidden !important;
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+    }
+
+    #education .education-layout {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding-left: 44px !important;
+        box-sizing: border-box !important;
+    }
+
+    #education .timeline {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 20px 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    #education .education-row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 12px !important;
+        margin: 0 0 25px !important;
+        padding: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    #education .timeline-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: auto !important;
+        padding: 16px !important;
+        box-sizing: border-box !important;
+    }
+
+    #education .education-photo {
+        position: relative !important;
+        width: 100% !important;
+        height: 170px !important;
+        min-height: 170px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    #education .education-photo img {
+        display: block !important;
+        width: 100% !important;
+        height: 170px !important;
+        object-fit: cover !important;
+    }
+
+    /* Car stays in its own lane */
+    #education #movingCar {
+        position: absolute !important;
+        top: 180px !important;
+        bottom: 15px !important;
+        left: 3px !important;
+        right: auto !important;
+        width: 36px !important;
+        height: auto !important;
+        pointer-events: none !important;
+        z-index: 2 !important;
+    }
+
+    #education .education-road {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 36px !important;
+        height: 100% !important;
+        transform: none !important;
+    }
+
+    #education .top-road-car {
+        max-width: 100% !important;
+        transform: translateX(-50%) scale(.72) !important;
+        transform-origin: top center !important;
+    }
+
+    #education .education-footnote {
+        position: relative !important;
+        margin: 20px 0 0 44px !important;
+        max-width: calc(100% - 44px) !important;
+        text-align: center !important;
+    }
+
+    /* SKILLS — 2 COLUMNS × 3 ROWS */
+    #skills .skills-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-flow: row !important;
+        gap: 12px !important;
+        width: 100% !important;
+    }
+
+    #skills .skills-grid > .skill-card {
+        display: block !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 165px !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    #skills .skill-icon img {
+        max-width: 55px !important;
+        max-height: 55px !important;
+        object-fit: contain !important;
+    }
+
+    /* PROJECTS */
+    #projects .projects-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100% !important;
+        gap: 20px !important;
+    }
+
+    #projects .project-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #projects .project-art {
+        max-width: 100% !important;
+        height: 210px !important;
+    }
+
+    /* CONTACT */
+    #contact {
+        width: 100% !important;
+        padding-left: 18px !important;
+        padding-right: 18px !important;
+        box-sizing: border-box !important;
+    }
+
+    #contact .contact-socials {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+        gap: 12px !important;
+    }
+
+    #contact .contact-socials a {
+        width: min(42vw, 145px) !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    /* STOP MOUSE-BASED DISPLAY MOVEMENT */
+    .cursor-glow {
+        display: none !important;
+        pointer-events: none !important;
+    }
+
+    .tilt-card {
+        transform: none !important;
+    }
+
+    .hero-visual,
+    .profile-frame,
+    .education-layout,
+    .skills-grid,
+    .projects-grid {
+        max-width: 100% !important;
+    }
+}
+
+/* VERY SMALL PHONES */
+@media screen and (max-width: 380px) {
+
+    .section {
+        padding-left: 13px !important;
+        padding-right: 13px !important;
+    }
+
+    #skills .skills-grid {
+        gap: 9px !important;
+    }
+
+    #skills .skill-card {
+        min-height: 145px !important;
+        padding: 12px !important;
+    }
+
+    #education .education-layout {
+        padding-left: 40px !important;
+    }
+
+    #education #movingCar,
+    #education .education-road {
+        width: 32px !important;
+    }
+
+    #education .education-footnote {
+        margin-left: 40px !important;
+    }
+}
+
+/* ============================================
+   GUNA.DEV — ANDROID MOBILE FINAL DISPLAY
+   Desktop design and animations preserved
+============================================ */
+
+@media screen and (max-width: 680px) {
+
+    /* Overall page stability */
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip !important;
+    }
+
+    *,
+    *::before,
+    *::after {
+        box-sizing: border-box;
+    }
+
+    img,
+    svg {
+        max-width: 100%;
+    }
+
+    main,
+    section {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    /* Header */
+    .site-header {
+        width: 100%;
+        height: 64px !important;
+        padding: 0 16px !important;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+
+    .logo {
+        font-size: 21px !important;
+    }
+
+    .menu-toggle {
+        display: block !important;
+        font-size: 25px !important;
+    }
+
+    .nav-links {
+        width: 100%;
+        max-width: 100%;
+        left: 0;
+        right: 0;
+        top: 64px;
+    }
+
+    /* All sections */
+    .section {
+        width: 100%;
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    .section-heading {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .section-heading h2 {
+        font-size: clamp(27px, 7vw, 36px) !important;
+        line-height: 1.2 !important;
+        overflow-wrap: break-word;
+    }
+
+    /* Home */
+    #home.hero {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100%;
+        min-height: auto !important;
+        padding: 65px 18px 85px !important;
+        gap: 25px !important;
+    }
+
+    .hero-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hero h1 {
+        font-size: clamp(39px, 11vw, 58px) !important;
+        line-height: 1.15 !important;
+        overflow-wrap: break-word;
+    }
+
+    .hero h2 {
+        font-size: 14px !important;
+        line-height: 1.5 !important;
+    }
+
+    .hero-description {
+        max-width: 100%;
+        font-size: 14px !important;
+        line-height: 1.8 !important;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .hero-actions .button {
+        min-width: 0;
+        padding: 12px 13px;
+        font-size: 11px !important;
+    }
+
+    .hero-visual {
+        width: 100%;
+        min-height: 340px !important;
+        margin: 0 auto;
+    }
+
+    .profile-frame {
+        width: min(240px, 68%) !important;
+    }
+
+    .orbit-one {
+        max-width: 90%;
+    }
+
+    .floating-tag {
+        max-width: 48%;
+        font-size: 9px !important;
+        padding: 9px !important;
+    }
+
+    /* Education */
+    #education {
+        width: 100%;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        overflow: hidden;
+    }
+
+    #education .education-layout {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #education .timeline {
+        width: calc(100% - 55px) !important;
+        max-width: none !important;
+        margin: 25px 0 20px 55px !important;
+        padding: 0 !important;
+    }
+
+    #education .education-row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        width: 100% !important;
+        gap: 8px !important;
+        margin: 0 0 18px !important;
+        padding: 0 !important;
+        align-items: stretch !important;
+    }
+
+    #education .timeline-card,
+    #education .education-photo {
+        width: 100% !important;
+        min-width: 0 !important;
+        min-height: 190px !important;
+        height: 100% !important;
+        border-radius: 10px !important;
+    }
+
+    #education .timeline-card {
+        padding: 10px !important;
+        gap: 8px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+    }
+
+    #education .education-logo {
+        width: 35px !important;
+        height: 35px !important;
+        flex-basis: 35px !important;
+    }
+
+    #education .education-copy {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #education .timeline-label {
+        font-size: 8px !important;
+        line-height: 1.4 !important;
+    }
+
+    #education .timeline-card h3 {
+        font-size: 13px !important;
+        line-height: 1.4 !important;
+        overflow-wrap: anywhere;
+    }
+
+    #education .timeline-card p {
+        font-size: 10px !important;
+        line-height: 1.5 !important;
+        overflow-wrap: anywhere;
+    }
+
+    #education .timeline-bottom {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        font-size: 9px !important;
+    }
+
+    #education .timeline-bottom strong {
+        font-size: 17px !important;
+    }
+
+    #education .education-photo {
+        position: relative !important;
+        overflow: hidden;
+    }
+
+    #education .education-photo img {
+        width: 100% !important;
+        height: 100% !important;
+        min-height: 190px !important;
+        object-fit: cover !important;
+    }
+
+    #education .education-photo figcaption {
+        font-size: 7px !important;
+        line-height: 1.4;
+        padding: 6px !important;
+    }
+
+    /* Keep animated education car visible */
+    #education #movingCar {
+        width: 42px !important;
+        left: 3px !important;
+        right: auto !important;
+        pointer-events: none !important;
+    }
+
+    #education .education-road {
+        width: 42px !important;
+    }
+
+    #education .education-footnote {
+        width: 100%;
+        margin: 20px 0 !important;
+        justify-content: center;
+        font-size: 12px !important;
+    }
+
+    /* Skills — 2 columns, 3 rows */
+    #skills .skills-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-flow: row !important;
+        gap: 12px !important;
+        width: 100%;
+    }
+
+    #skills .skill-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        min-height: 190px !important;
+        padding: 14px 10px !important;
+    }
+
+    #skills .skill-card h3 {
+        font-size: 17px !important;
+    }
+
+    #skills .skill-card p {
+        font-size: 11px !important;
+        line-height: 1.6 !important;
+    }
+
+    #skills .skill-icon {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 15px;
+    }
+
+    #skills .skill-icon img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    /* Projects */
+    #projects .projects-grid {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 20px !important;
+        width: 100%;
+    }
+
+    #projects .project-card {
+        width: 100%;
+        min-width: 0;
+    }
+
+    #projects .project-art {
+        width: 100%;
+        height: 225px !important;
+    }
+
+    #projects .project-info h3 {
+        font-size: 22px !important;
+    }
+
+    #projects .project-card > p {
+        font-size: 12px !important;
+        line-height: 1.7 !important;
+    }
+
+    /* Contact */
+    #contact .contact-panel {
+        width: 100%;
+        padding: 38px 18px !important;
+    }
+
+    #contact .contact-panel h2 {
+        font-size: clamp(27px, 7vw, 36px) !important;
+        line-height: 1.25 !important;
+    }
+
+    #contact .contact-copy,
+    #contact .contact-info p {
+        font-size: 12px !important;
+        line-height: 1.8 !important;
+    }
+
+    #contact .contact-socials {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+    }
+
+    #contact .contact-socials a {
+        min-width: 0;
+        text-align: center;
+    }
+
+    /* Back to top */
+    #backToTop {
+        z-index: 999;
+    }
+
+    /* Footer */
+    footer,
+    .site-footer {
+        width: 100%;
+        max-width: 100%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* Small Android phones */
+@media screen and (max-width: 380px) {
+
+    #home.hero {
+        padding-left: 13px !important;
+        padding-right: 13px !important;
+    }
+
+    .hero h1 {
+        font-size: 38px !important;
+    }
+
+    #skills .skills-grid {
+        gap: 8px !important;
+    }
+
+    #skills .skill-card {
+        padding: 11px 8px !important;
+        min-height: 180px !important;
+    }
+
+    #education .timeline {
+        width: calc(100% - 47px) !important;
+        margin-left: 47px !important;
+    }
+
+    #education .education-row {
+        gap: 5px !important;
+    }
+
+    #education .timeline-card {
+        padding: 8px !important;
+    }
+}

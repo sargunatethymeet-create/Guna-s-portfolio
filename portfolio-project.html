@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GUNA.DEV portfolio website project by Sargunan Narendhiran.">
+<title>My Portfolio | GUNA.DEV</title>
+
+<style>
+:root{
+    --bg:#100e0c;
+    --panel:#1b1712;
+    --gold:#c5a15b;
+    --gold2:#f0d69a;
+    --text:#f4ead7;
+    --muted:#b9aa91;
+    --line:rgba(197,161,91,.25);
+}
+
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    background:radial-gradient(circle at 80% 10%,#392819 0,transparent 32%),var(--bg);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    overflow-x:hidden;
+}
+
+body:before,
+body:after{
+    content:"";
+    position:fixed;
+    width:380px;
+    height:380px;
+    border-radius:50%;
+    filter:blur(90px);
+    opacity:.16;
+    pointer-events:none;
+    z-index:-1;
+    animation:float 12s ease-in-out infinite alternate;
+}
+
+body:before{
+    background:#d3a64c;
+    top:12%;
+    right:-140px;
+}
+
+body:after{
+    background:#8b5a2b;
+    bottom:0;
+    left:-150px;
+    animation-delay:-5s;
+}
+
+@keyframes float{
+    to{
+        transform:translate(-60px,50px) scale(1.2);
+    }
+}
+
+/* HEADER */
+
+header{
+    height:78px;
+    padding:0 7%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    border-bottom:1px solid var(--line);
+    background:#100e0ccc;
+    backdrop-filter:blur(14px);
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+
+.brand{
+    font-weight:800;
+    letter-spacing:3px;
+    color:var(--text);
+    text-decoration:none;
+}
+
+.brand span{
+    color:var(--gold);
+}
+
+/* BACK TO PROJECTS BUTTON */
+
+header a.back.project-back{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:13px 24px;
+    background:#21180e;
+    color:#e9c77c;
+    border:1px solid #c5a15b;
+    border-radius:30px;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:2px;
+    transition:all .3s ease;
+    cursor:pointer;
+}
+
+header a.back.project-back:hover{
+    background:#c5a15b;
+    color:#17120b;
+    transform:translateY(-3px);
+    box-shadow:0 5px 20px rgba(197,161,91,.3);
+}
+
+/* MAIN */
+
+main{
+    width:min(1120px,88%);
+    margin:auto;
+}
+
+.hero{
+    min-height:78vh;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    align-items:center;
+    gap:55px;
+    padding:75px 0;
+}
+
+.eyebrow{
+    font-size:11px;
+    letter-spacing:3px;
+    color:var(--gold);
+    font-weight:bold;
+}
+
+.hero h1{
+    font:clamp(48px,7vw,86px)/.98 Georgia,serif;
+    margin:22px 0;
+}
+
+.hero h1 span{
+    color:var(--gold2);
+}
+
+.lead{
+    max-width:580px;
+    color:var(--muted);
+    line-height:1.9;
+    font-size:16px;
+}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:9px;
+    margin:28px 0;
+}
+
+.tags span{
+    border:1px solid var(--line);
+    border-radius:30px;
+    padding:9px 14px;
+    color:var(--gold2);
+    font-size:12px;
+}
+
+/* PREVIEW */
+
+.preview{
+    position:relative;
+    min-height:360px;
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:22px;
+    background:linear-gradient(145deg,#2a2117,#14110e);
+    box-shadow:0 30px 90px #0008;
+    overflow:hidden;
+}
+
+.preview:before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        repeating-linear-gradient(0deg,transparent 0 34px,#c5a15b0c 35px 36px),
+        repeating-linear-gradient(90deg,transparent 0 34px,#c5a15b0c 35px 36px);
+    animation:gridMove 18s linear infinite;
+}
+
+@keyframes gridMove{
+    to{
+        background-position:0 100px,100px 0;
+    }
+}
+
+.browser{
+    position:relative;
+    z-index:1;
+    border:1px solid #c5a15b66;
+    border-radius:12px;
+    background:#100e0c;
+    padding:14px;
+    transform:rotate(-3deg);
+    animation:floatCard 5s ease-in-out infinite;
+}
+
+@keyframes floatCard{
+    50%{
+        transform:rotate(0) translateY(-12px);
+    }
+}
+
+.dots{
+    display:flex;
+    gap:6px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:12px;
+}
+
+.dots i{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--gold);
+}
+
+.mock-content{
+    padding:35px 18px;
+}
+
+.mock-content small{
+    letter-spacing:3px;
+    color:var(--gold);
+}
+
+.mock-content strong{
+    display:block;
+    font:bold 34px Georgia;
+    margin:13px 0;
+}
+
+.mock-content strong span{
+    color:var(--gold);
+}
+
+.mock-lines i{
+    display:block;
+    width:78%;
+    height:5px;
+    background:#c5a15b33;
+    margin:12px 0;
+    border-radius:8px;
+}
+
+.mock-lines i:nth-child(2){
+    width:60%;
+}
+
+.mock-lines i:nth-child(3){
+    width:42%;
+}
+
+/* PROJECT DETAILS */
+
+section.detail{
+    padding:70px 0;
+    border-top:1px solid var(--line);
+}
+
+h2{
+    font:clamp(32px,4vw,48px) Georgia;
+    margin:12px 0 22px;
+}
+
+.detail p{
+    color:var(--muted);
+    line-height:1.9;
+    max-width:760px;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+    margin-top:30px;
+}
+
+.feature{
+    padding:24px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+    transition:.35s;
+}
+
+.feature:hover{
+    transform:translateY(-7px);
+    border-color:var(--gold);
+}
+
+.feature b{
+    color:var(--gold2);
+    font-size:17px;
+}
+
+.feature p{
+    font-size:13px;
+}
+
+/* CODE ANIMATION */
+
+.code-scene{
+    height:210px;
+    border:1px solid var(--line);
+    border-radius:16px;
+    background:#0d1117;
+    overflow:hidden;
+    padding:22px;
+    position:relative;
+}
+
+.code-scene pre{
+    color:#d8c69e;
+    font:13px/2 monospace;
+    white-space:pre-wrap;
+}
+
+.code-scene:after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    height:2px;
+    background:var(--gold);
+    box-shadow:0 0 18px var(--gold);
+    animation:scan 4s linear infinite;
+}
+
+@keyframes scan{
+    from{
+        top:0;
+    }
+    to{
+        top:100%;
+    }
+}
+
+/* FOOTER */
+
+footer{
+    padding:35px 7%;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:760px){
+
+    .hero{
+        grid-template-columns:1fr;
+        padding:55px 0;
+    }
+
+    .preview{
+        min-height:300px;
+    }
+
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+
+    header{
+        padding:0 5%;
+    }
+
+    header a.back.project-back{
+        padding:11px 15px;
+        font-size:10px;
+        letter-spacing:1px;
+    }
+
+    footer{
+        gap:15px;
+        flex-wrap:wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="brand" href="index.html">GUNA<span>.</span>DEV</a>
+
+    <a class="back project-back" href="index.html#projects">
+        ← BACK TO PROJECTS
+    </a>
+</header>
+
+<main>
+
+<section class="hero">
+
+<div>
+    <p class="eyebrow">PROJECT / 01 · WEB DESIGN & FRONTEND</p>
+
+    <h1>My <span>Portfolio.</span></h1>
+
+    <p class="lead">
+        A personal digital space designed to introduce my background,
+        education, skills, and projects. GUNA.DEV brings my developer
+        journey together in one responsive experience.
+    </p>
+
+    <div class="tags">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>Responsive UI</span>
+    </div>
+</div>
+
+<div class="preview">
+    <div class="browser">
+        <div class="dots">
+            <i></i>
+            <i></i>
+            <i></i>
+        </div>
+
+        <div class="mock-content">
+            <small>HELLO, I'M</small>
+            <strong>SARGUNAN<span>.</span></strong>
+
+            <div class="mock-lines">
+                <i></i>
+                <i></i>
+                <i></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+</section>
+
+<section class="detail">
+
+    <p class="eyebrow">01 / PROJECT OVERVIEW</p>
+
+    <h2>One place. My complete journey.</h2>
+
+    <p>
+        The portfolio is built as a single-page website with clearly
+        separated sections. Visitors can move through the introduction,
+        about information, education timeline, skills, selected projects,
+        and contact details without losing the overall visual flow.
+    </p>
+
+    <div class="feature-grid">
+
+        <article class="feature">
+            <b>01 · Personal introduction</b>
+            <p>
+                A focused opening section with my name, professional
+                direction, and profile image.
+            </p>
+        </article>
+
+        <article class="feature">
+            <b>02 · Education & skills</b>
+            <p>
+                Education details and a clear overview of the technologies
+                I am learning and practising.
+            </p>
+        </article>
+
+        <article class="feature">
+            <b>03 · Project showcase</b>
+            <p>
+                Dedicated project cards that lead to detailed project pages.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="detail">
+
+    <p class="eyebrow">02 / INTERACTION & DESIGN</p>
+
+    <h2>Designed to feel alive.</h2>
+
+    <p>
+        Gold accents, animated visual elements, hover interactions,
+        reveal effects, and responsive layouts help the page feel
+        polished while keeping the content readable.
+    </p>
+
+    <div class="code-scene">
+        <pre>const journey = ["Learn", "Build", "Improve"];
+journey.forEach((step, index) =&gt; {
+  console.log(`${index + 1}. ${step}`);
+});</pre>
+    </div>
+
+</section>
+
+<section class="detail">
+
+    <p class="eyebrow">03 / WHAT I LEARNED</p>
+
+    <h2>Building by doing.</h2>
+
+    <p>
+        This project helped me practise semantic HTML, CSS layout and
+        animation, JavaScript interactions, responsive design, and
+        organising a multi-section website. It is an evolving project
+        that I continue to improve as my skills grow.
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    <span>GUNA.DEV · PROJECT FILE 01</span>
+    <span>Designed by Sargunan Narendhiran</span>
+</footer>
+
+<script>
+document.querySelectorAll('.project-back').forEach(link=>{
+    link.addEventListener('click',event=>{
+        if(document.referrer && document.referrer.includes('index.html')){
+            event.preventDefault();
+            history.back();
+        }
+    });
+});
+</script>
+<script>
+document.querySelectorAll(".project-back").forEach(link => {
+    link.addEventListener("click", function(event) {
+        event.preventDefault();
+        sessionStorage.setItem("gunaSkipIntro", "1");
+        window.location.href = "./index.html#projects";
+    });
+});
+</script>
+</body>
+</html>

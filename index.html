@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4eddf">
+    <meta name="description" content="Sargunan Narendhiran — Computer Science and Engineering Graduate, developer and creator of GUNA.DEV.">
+    <title>GUNA.DEV | Creative Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css?v=skills-mobile-fix-1">
+
+<style>
+@media screen and (max-width: 680px) {
+
+    #skills .skills-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-auto-flow: row !important;
+        gap: 12px !important;
+        width: 100% !important;
+        align-items: stretch !important;
+    }
+
+    #skills .skills-grid > .skill-card {
+        grid-column: auto !important;
+        grid-row: auto !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Keep skill logos visible */
+    #skills .skill-icon {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 100% !important;
+    }
+
+    #skills .skill-icon img {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        width: 48px !important;
+        height: 48px !important;
+        max-width: 100% !important;
+        object-fit: contain !important;
+    }
+}
+</style>
+
+
+    <link rel="stylesheet"
+href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    <script src="script.js" defer></script>
+ </head>
+ <body>
+     <div class="cursor-glow"></div>
+    
+    
+<!-- GUNA.DEV CINEMATIC INTRO -->
+<div id="gunaCinematicIntro">
+
+    <div class="human-scene" id="humanScene">
+        <div class="human-head"></div>
+        <div class="human-body">
+            <div class="human-neck"></div>
+            <div class="human-chest"></div>
+            <div class="human-arm left"></div>
+            <div class="human-arm right"></div>
+            <div class="human-leg left"></div>
+            <div class="human-leg right"></div>
+        </div>
+    </div>
+
+    <canvas id="goldParticles"></canvas>
+
+    <div class="guna-revival" id="gunaRevival">
+        GUNA<span>.</span>DEV
+    </div>
+
+    <div class="intro-tagline">CREATIVITY • CODE • VISION</div>
+
+</div>
+
+<div class="scooty-track">
+    <div class="scooty-line"></div>
+
+    <div class="gold-scooty" id="goldScooty">
+        <svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="goldPaint" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fff0b0"/>
+                    <stop offset="45%" stop-color="#d5a642"/>
+                    <stop offset="100%" stop-color="#93651d"/>
+                </linearGradient>
+            </defs>
+
+            <!-- Wheels -->
+            <circle cx="38" cy="82" r="17" fill="#17130d" stroke="#d5a642" stroke-width="5"/>
+            <circle cx="38" cy="82" r="6" fill="#ffe6a0"/>
+            <circle cx="139" cy="82" r="17" fill="#17130d" stroke="#d5a642" stroke-width="5"/>
+            <circle cx="139" cy="82" r="6" fill="#ffe6a0"/>
+
+            <!-- Scooter body -->
+            <path d="M38 82 L55 55 Q62 45 76 47 L110 52 Q126 55 139 82"
+                  fill="none" stroke="url(#goldPaint)" stroke-width="8" stroke-linecap="round"/>
+
+            <path d="M57 53 Q55 35 73 34 L104 34 Q116 35 119 53 L131 69 L91 69 L79 53 Z"
+                  fill="url(#goldPaint)" stroke="#ffe6a0" stroke-width="2"/>
+
+            <!-- Seat -->
+            <path d="M69 31 L105 31 Q112 31 116 37 L72 37 Q66 37 69 31"
+                  fill="#302314" stroke="#e8c77d" stroke-width="2"/>
+
+            <!-- Handle -->
+            <path d="M116 48 L132 20 L146 20"
+                  fill="none" stroke="#d5a642" stroke-width="5" stroke-linecap="round"/>
+
+            <!-- Headlight -->
+            <circle cx="126" cy="49" r="6" fill="#fff0b5"/>
+
+            <!-- Footboard -->
+            <path d="M78 72 L119 72"
+                  stroke="#ffe6a0" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+    </div>
+</div>
+
+
+     <header class="site-header">
+        <a class="logo" href="#home">GUNA<span>.</span>DEV</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home" class="nav-link active">Home</a>
+
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#projects" class="nav-link">Projects</a>
+            <a href="#contact" class="nav-link nav-contact">Let's Talk ↗</a>
+        </nav>
+     </header>
+
+     <main>
+        <section class="hero section" id="home">
+            <div class="hero-content reveal">
+                <div class="eyebrow"><span class="status-dot"></span> OPEN TO LEARNING & OPPORTUNITIES</div>
+                <p class="hero-intro">HELLO, I'M</p>
+                <h1>Sargunan<br><span class="gold-text">Narendhiran.</span></h1>
+                <h2>Computer Science &amp; Engineering Graduate</h2>
+                <p class="hero-description">
+                    Exploring code, creating experiences, and turning ideas into meaningful digital projects.
+                    Every line of code is another step forward.
+                </p>
+                <div class="hero-actions">
+                    <a class="button button-gold" href="#projects">Explore My Work <span>↗</span></a>
+                    <a class="button button-outline" href="#contact">Get In Touch</a>
+                </div>
+                <div class="hero-note"><span>✳</span> Learning today. Building for tomorrow.</div>
+            </div>
+
+            <div class="hero-visual reveal">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="floating-tag tag-top">CREATIVE MINDSET ✦</div>
+                <div class="profile-frame tilt-card">
+                    <div class="profile-backdrop"></div>
+                    <img src="profile.jpeg" alt="Portrait of Sargunan Narendhiran"
+                         class="profile-photo"
+                         onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                    <div class="profile-fallback">SN</div>
+                    <span class="photo-label">GUNA.DEV / 01</span>
+                </div>
+                <div class="floating-tag tag-bottom"><span class="status-dot"></span> ALWAYS EVOLVING</div>
+                <div class="floating-symbol symbol-one">✳</div>
+                <div class="floating-symbol symbol-two">✦</div>
+                <div class="hero-index">01 <span>— INTRODUCTION</span></div>
+            </div>
+            <!-- WALKING HUMAN ANIMATION -->
+     <div class="walking-human" id="walkingHuman" aria-hidden="true">
+
+    <svg viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Head -->
+        <circle cx="30" cy="13" r="9" class="human-head"/>
+
+        <!-- Body -->
+        <path d="M30 25 L30 55"
+              class="human-body"/>
+
+        <!-- Arms -->
+        <path d="M30 31 L17 44 L12 37"
+              class="human-arm arm-left"/>
+
+        <path d="M30 31 L43 42 L49 35"
+              class="human-arm arm-right"/>
+
+        <!-- Legs -->
+        <path d="M30 55 L20 72 L13 88"
+              class="human-leg leg-left"/>
+
+        <path d="M30 55 L39 72 L47 87"
+              class="human-leg leg-right"/>
+
+        <!-- Shoes -->
+        <path d="M13 88 L7 90"
+              class="human-shoe shoe-left"/>
+
+        <path d="M47 87 L53 89"
+              class="human-shoe shoe-right"/>
+
+    </svg>
+
+     </div>
+        
+        </section>  <!-- HOME SECTION END -->
+
+
+<!-- EDUCATION SECTION START -->
+
+
+     <section class="section education-section" id="education">
+
+     <div class="section-heading reveal">
+        <p class="eyebrow">02 / MY BACKGROUND</p>
+        <h2>
+            The foundation<br>
+            <span class="gold-text">of my journey.</span>
+        </h2>
+     </div>
+
+     <div class="education-layout">
+        <div class="timeline">
+
+            <!-- COLLEGE -->
+            <article class="timeline-item education-row reveal">
+
+                <div class="timeline-card tilt-card">
+                    <img class="education-logo"
+                         src="college logo.jpg"
+                         alt="College logo">
+
+                    <div class="education-copy">
+                        <span class="timeline-label">UNDERGRADUATE</span>
+                        <h3>B.E. Computer Science &amp; Engineering</h3>
+                        <p>Annai Madhammal Sheela Engineering College</p>
+
+                        <div class="timeline-bottom">
+                            <span>CGPA</span>
+                            <strong>7.8</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <figure class="education-photo">
+                    <img src="college photo.jpg"
+                         alt="College campus">
+                    <figcaption>ANNAI MADHAMMAL SHEELA ENGINEERING COLLEGE</figcaption>
+                </figure>
+
+            </article>
+
+            <!-- HSC -->
+            <article class="timeline-item education-row reveal">
+
+                <div class="timeline-card tilt-card">
+                    <img class="education-logo school-logo"
+                         src="school logo.jpg"
+                         alt="School logo">
+
+                    <div class="education-copy">
+                        <span class="timeline-label">HIGHER SECONDARY</span>
+                        <h3>HSC</h3>
+                        <p>Little Flower Higher Secondary School</p>
+
+                        <div class="timeline-bottom">
+                            <span>Higher Secondary Certificate</span>
+                            <strong>50%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <figure class="education-photo">
+                    <img src="school photo.jpg"
+                         alt="School campus">
+                    <figcaption>LITTLE FLOWER HIGHER SECONDARY SCHOOL · HSC</figcaption>
+                </figure>
+
+            </article>
+
+            <!-- SSLC -->
+            <article class="timeline-item education-row reveal">
+
+                <div class="timeline-card tilt-card">
+                    <img class="education-logo school-logo"
+                         src="school logo.jpg"
+                         alt="School logo">
+
+                    <div class="education-copy">
+                        <span class="timeline-label">SCHOOL EDUCATION</span>
+                        <h3>SSLC</h3>
+                        <p>Little Flower Higher Secondary School</p>
+
+                        <div class="timeline-bottom">
+                            <span>Secondary School Leaving Certificate</span>
+                            <strong>73%</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <figure class="education-photo">
+                    <img src="school photo.jpg"
+                         alt="School campus">
+                    <figcaption>LITTLE FLOWER HIGHER SECONDARY SCHOOL · SSLC</figcaption>
+                </figure>
+
+            </article>
+
+        </div>
+     </div>
+
+     <p class="education-footnote">
+        <span>✳</span>
+        Learning today. Building for tomorrow.
+     </p>
+
+    
+     <div id="movingCar" aria-hidden="true">
+     <div class="education-road">
+        <div class="road-line"></div>
+
+        <div class="top-road-car">
+            <div class="car-window-front"></div>
+            <div class="car-roof"></div>
+            <div class="car-window-back"></div>
+            <div class="car-wheel top-left"></div>
+            <div class="car-wheel top-right"></div>
+            <div class="car-wheel bottom-left"></div>
+            <div class="car-wheel bottom-right"></div>
+            <div class="car-headlight left"></div>
+            <div class="car-headlight right"></div>
+        </div>
+     </div>
+     </div>
+
+     </section>
+        
+
+
+     <section class="section skills-section" id="skills">
+
+     <div class="section-heading reveal">
+        <span class="section-eyebrow">03 / WHAT I'M LEARNING</span>
+        <h2>My Skills</h2>
+     </div>
+
+     <p class="section-description reveal">
+        A growing set of skills and technologies I'm learning and practising.
+     </p>
+
+     <div class="skills-grid">
+
+        <!-- JAVA -->
+        <article class="skill-card tilt-card reveal" data-flip-card tabindex="0" role="button" aria-pressed="false">
+            <div class="skill-flip-inner">
+                <div class="skill-face skill-front">
+                    <span class="skill-number">01</span>
+                    <div class="skill-icon"><img src="java image,jpeg.png" alt="Java"></div>
+                    <h3>Java</h3>
+                    <p>Core concepts and beginner-level programming practice.</p>
+                    <span class="skill-tag">LEARNING</span>
+                </div>
+                <div class="skill-face skill-back">
+                    <span class="skill-number">01</span>
+                    <div class="skill-icon"><img src="java image,jpeg.png" alt="Java"></div>
+                    <h3>Java</h3>
+                    <p>Core concepts and beginner-level programming practice.</p>
+                    <span class="skill-tag">LEARNING</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- HTML -->
+        <article class="skill-card tilt-card reveal" data-flip-card tabindex="0" role="button" aria-pressed="false">
+            <div class="skill-flip-inner">
+                <div class="skill-face skill-front">
+                    <span class="skill-number">02</span>
+                    <div class="skill-icon"><img src="html image.jpeg" alt="HTML"></div>
+                    <h3>HTML</h3>
+                    <p>Building the structure of web pages.</p>
+                    <span class="skill-tag">FUNDAMENTALS</span>
+                </div>
+                <div class="skill-face skill-back">
+                    <span class="skill-number">02</span>
+                    <div class="skill-icon"><img src="html image.jpeg" alt="HTML"></div>
+                    <h3>HTML</h3>
+                    <p>Building the structure of web pages.</p>
+                    <span class="skill-tag">FUNDAMENTALS</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- CSS -->
+        <article class="skill-card tilt-card reveal" data-flip-card tabindex="0" role="button" aria-pressed="false">
+            <div class="skill-flip-inner">
+                <div class="skill-face skill-front">
+                    <span class="skill-number">03</span>
+                    <div class="skill-icon"><img src="css image.jpeg" alt="CSS"></div>
+                    <h3>CSS</h3>
+                    <p>Layouts, responsive design, and visual styling.</p>
+                    <span class="skill-tag">FUNDAMENTALS</span>
+                </div>
+                <div class="skill-face skill-back">
+                    <span class="skill-number">03</span>
+                    <div class="skill-icon"><img src="css image.jpeg" alt="CSS"></div>
+                    <h3>CSS</h3>
+                    <p>Layouts, responsive design, and visual styling.</p>
+                    <span class="skill-tag">FUNDAMENTALS</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- JAVASCRIPT -->
+        <article class="skill-card tilt-card reveal" data-flip-card tabindex="0" role="button" aria-pressed="false">
+            <div class="skill-flip-inner">
+                <div class="skill-face skill-front">
+                    <span class="skill-number">04</span>
+                    <div class="skill-icon"><img src="js image.jpeg" alt="JavaScript"></div>
+                    <h3>JavaScript</h3>
+                    <p>Learning interactivity and browser-side logic.</p>
+                    <span class="skill-tag">LEARNING</span>
+                </div>
+                <div class="skill-face skill-back">
+                    <span class="skill-number">04</span>
+                    <div class="skill-icon"><img src="js image.jpeg" alt="JavaScript"></div>
+                    <h3>JavaScript</h3>
+                    <p>Learning interactivity and browser-side logic.</p>
+                    <span class="skill-tag">LEARNING</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- SQL -->
+        <article class="skill-card tilt-card reveal" data-flip-card tabindex="0" role="button" aria-pressed="false">
+            <div class="skill-flip-inner">
+                <div class="skill-face skill-front">
+                    <span class="skill-number">05</span>
+                    <div class="skill-icon"><img src="sql image.jpeg" alt="SQL"></div>
+                    <h3>SQL</h3>
+                    <p>Basic database queries and data concepts.</p>
+                    <span class="skill-tag">FUNDAMENTALS</span>
+                </div>
+                <div class="skill-face skill-back">
+                    <span class="skill-number">05</span>
+                    <div class="skill-icon"><img src="sql image.jpeg" alt="SQL"></div>
+                    <h3>SQL</h3>
+                    <p>Basic database queries and data concepts.</p>
+                    <span class="skill-tag">FUNDAMENTALS</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- JDBC -->
+        <article class="skill-card tilt-card reveal" data-flip-card tabindex="0" role="button" aria-pressed="false">
+            <div class="skill-flip-inner">
+                <div class="skill-face skill-front">
+                    <span class="skill-number">06</span>
+                    <div class="skill-icon"><img src="jdbc image.jpeg" alt="JDBC"></div>
+                    <h3>JDBC</h3>
+                    <p>Exploring how Java applications connect to databases.</p>
+                    <span class="skill-tag">FUNDAMENTALS</span>
+                </div>
+                <div class="skill-face skill-back">
+                    <span class="skill-number">06</span>
+                    <div class="skill-icon"><img src="jdbc image.jpeg" alt="JDBC"></div>
+                    <h3>JDBC</h3>
+                    <p>Exploring how Java applications connect to databases.</p>
+                    <span class="skill-tag">FUNDAMENTALS</span>
+                </div>
+            </div>
+        </article>
+
+     </div>
+     </section>
+        
+     <section class="section projects-section" id="projects">
+     <div class="section-heading reveal">
+        <p class="eyebrow">04 / SELECTED WORK</p>
+        <h2>Ideas becoming<br><span class="gold-text">real projects.</span></h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- PROJECT 01 -->
+        <article class="project-card tilt-card reveal">
+
+            <div class="project-art portfolio-art project-door">
+
+                <div class="art-window">
+                    <div class="art-window-bar">
+                        <i></i><i></i><i></i>
+                        <span>guna.dev</span>
+                    </div>
+
+                    <div class="art-window-content">
+                        <small>HELLO, I'M</small>
+                        <strong>SARGUNAN<span>.</span></strong>
+                        <div class="art-lines">
+                            <i></i><i></i><i></i>
+                        </div>
+                        <div class="art-orb"></div>
+                    </div>
+                </div>
+
+                <span class="art-index">PROJECT / 01</span>
+
+                <!-- DECORATIVE DOORS -->
+                <div class="door-panel door-left">
+                    <div class="door-design">
+                        <span>G</span>
+                        <small>GUNA.DEV</small>
+                        <i></i>
+                    </div>
+                </div>
+
+                <div class="door-panel door-right">
+                    <div class="door-design">
+                        <span>✦</span>
+                        <small>PORTFOLIO</small>
+                        <i></i>
+                    </div>
+                </div>
+
+                <!-- GOLDEN LOCK AND KEY -->
+                <div class="door-lock">
+                    <span class="key-icon">🗝</span>
+                </div>
+
+            </div>
+
+            <div class="project-info">
+                <div>
+                    <span class="project-category">WEB DESIGN · FRONTEND</span>
+                    <h3>My Portfolio</h3>
+                </div>
+                <span class="project-arrow">↗</span>
+            </div>
+
+            <p>
+                A personal website to introduce myself, show my education,
+                skills and projects.
+            </p>
+
+            <button class="view-project"
+                onclick="openProject(this, 'portfolio-project.html')">
+                VIEW PROJECT <span>↗</span>
+            </button>
+
+        </article>
+
+
+        <!-- PROJECT 02 -->
+        <article class="project-card tilt-card reveal">
+
+            <div class="project-art network-art project-door">
+
+                <div class="network-grid"></div>
+                <div class="network-node node-a">DATA</div>
+                <div class="network-node node-b">ML</div>
+                <div class="network-node node-c">TRAFFIC</div>
+                <div class="network-node node-d">CLASS</div>
+
+                <div class="network-line line-a"></div>
+                <div class="network-line line-b"></div>
+                <div class="network-line line-c"></div>
+
+                <span class="art-index">PROJECT / 02</span>
+
+                <!-- DECORATIVE DOORS -->
+                <div class="door-panel door-left">
+                    <div class="door-design">
+                        <span>F</span>
+                        <small>FBGA</small>
+                        <i></i>
+                    </div>
+                </div>
+
+                <div class="door-panel door-right">
+                    <div class="door-design">
+                        <span>✦</span>
+                        <small>NETWORK</small>
+                        <i></i>
+                    </div>
+                </div>
+
+                <!-- GOLDEN LOCK AND KEY -->
+                <div class="door-lock">
+                    <span class="key-icon">🗝</span>
+                </div>
+
+            </div>
+
+            <div class="project-info">
+                <div>
+                    <span class="project-category">ACADEMIC · MACHINE LEARNING</span>
+                    <h3>FBGA</h3>
+                </div>
+                <span class="project-arrow">↗</span>
+            </div>
+
+            <p>
+                A basic machine learning project that explores how
+                network traffic can be classified into categories.
+            </p>
+
+            <button class="view-project"
+                onclick="openProject(this, 'fbga-project.html')">
+                VIEW PROJECT <span>↗</span>
+            </button>
+
+        </article>
+
+     </div>
+      </section>
+
+        
+
+     <section class="section contact-section" id="contact">
+     <div class="contact-panel reveal">
+
+        <div class="contact-decoration decoration-one"></div>
+        <div class="contact-decoration decoration-two"></div>
+
+        <p class="eyebrow">05 / THE NEXT CHAPTER</p>
+
+        <h2>
+            Let's create<br>
+            <span class="gold-text">something meaningful.</span>
+        </h2>
+
+        <p class="contact-copy">
+            Have a project idea, an opportunity, or just want to
+            connect? I'd love to hear from you.
+        </p>
+
+        <div class="contact-info">
+            <h3>Get in touch</h3>
+            <p>
+                I'm open to learning opportunities, collaborations,
+                internships, and meaningful conversations.
+            </p>
+        </div>
+
+        <div class="contact-socials">
+
+            <a href="https://wa.me/918220953521"
+               target="_blank" rel="noopener noreferrer"
+               title="WhatsApp">
+                <span>☏</span>
+                <small>WhatsApp</small>
+            </a>
+
+            <a href="https://www.instagram.com/mr.jinxx_21/"
+               target="_blank" rel="noopener noreferrer"
+               title="Instagram">
+                <span>◎</span>
+                <small>Instagram</small>
+            </a>
+
+            <a href="https://www.facebook.com/share/1JnxdzeRw5/"
+               target="_blank" rel="noopener noreferrer"
+               title="Facebook">
+                <span>f</span>
+                <small>Facebook</small>
+            </a>
+
+            <a href="tel:+918220953521" title="Call">
+                <span>☎</span>
+                <small>Call Me</small>
+            </a>
+
+            <a href="sms:+918220953521" title="Message">
+                <span>✉</span>
+                <small>Message</small>
+            </a>
+
+            <a href="mailto:sargunatethymeet@gmail.com"
+               title="Email">
+                <span>@</span>
+                <small>Email</small>
+            </a>
+
+        </div>
+
+        <div class="contact-bottom">
+            <p>Every great connection starts with a simple hello.</p>
+            <span>— Sargunan Narendhiran</span>
+        </div>
+
+      </div>
+      </section>
+      </main>
+      <!-- Back To Top Button -->
+<button id="backToTop" title="Go to Home">
+    ↑
+</button>
+ </body>
