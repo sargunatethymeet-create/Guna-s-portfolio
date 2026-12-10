@@ -7666,3 +7666,14 @@ main > section.quote-section {
         padding: 8px !important;
     }
 }
+/* MOBILE ONLY - SCOOTER & HEADER GAP FIX */
+@media (max-width: 680px) {
+    .scooty-track {
+        height: 55px;
+    }
+
+    .site-header {
+        top: 55px;
+        margin-top: 18px;
+    }
+}
