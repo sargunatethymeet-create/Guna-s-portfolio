@@ -4142,7 +4142,7 @@ section#education .education-card strong {
 .scooty-track {
     position: fixed;
     top: 0;
-    left: 20px;
+    left: 0px;
     width: calc(100% - 40px);
     height: 55px;
     z-index: 10000;
