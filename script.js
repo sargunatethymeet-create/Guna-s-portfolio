@@ -544,6 +544,7 @@ window.addEventListener("load", () => {
    10. PROJECT — KEY AND DOOR OPENING
    ================================================== */
 
+
 function openProject(button, page) {
 
     const card = button.closest(".project-card");
@@ -554,14 +555,69 @@ function openProject(button, page) {
 
     card.classList.add("opening");
 
-    setTimeout(() => {
+    const preview = document.createElement("div");
+    preview.id = "project-preview-transition";
 
+    preview.innerHTML = `
+        <iframe
+            class="project-preview-frame"
+            title="Project Preview"
+            src="${page}">
+        </iframe>
+
+        <div class="project-preview-door project-preview-left">
+            <span>GUNA.DEV</span>
+        </div>
+
+        <div class="project-preview-door project-preview-right">
+            <span>MY PROJECT</span>
+        </div>
+
+        <div class="project-preview-lock">✦</div>
+    `;
+
+    document.body.appendChild(preview);
+
+    const frame = preview.querySelector("iframe");
+
+    let redirected = false;
+
+    function openActualProject() {
+        if (redirected) return;
+
+        redirected = true;
         window.location.href = page;
+    }
 
-    }, 2200);
+    frame.addEventListener("load", () => {
 
+        try {
+            const projectDocument = frame.contentDocument;
+
+            const oldTransition =
+                projectDocument.querySelector(".project-transition");
+
+            if (oldTransition) {
+                oldTransition.remove();
+            }
+
+            projectDocument.body.classList.remove("project-entering");
+
+        } catch (error) {
+            // Keep the preview if iframe styling is unavailable.
+        }
+
+        requestAnimationFrame(() => {
+            preview.classList.add("is-open");
+        });
+
+        setTimeout(openActualProject, 1800);
+
+    }, { once: true });
+
+    // Fallback if preview takes too long to load.
+    setTimeout(openActualProject, 7000);
 }
-
 
 /* ==================================================
    END OF GUNA.DEV JAVASCRIPT
