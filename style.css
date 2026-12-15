@@ -7760,4 +7760,18 @@ main > section.quote-section {
 #project-preview-transition.is-open .project-preview-lock {
     opacity: 0;
 }
+/* REDUCE SKILLS MAP HEIGHT */
 
+#skills .guna-treasure-map {
+    grid-template-rows: repeat(2, minmax(130px, auto)) !important;
+    gap: 35px 25px !important;
+    padding: 25px 25px !important;
+}
+
+@media (max-width: 700px) {
+    #skills .guna-treasure-map {
+        grid-template-rows: repeat(6, minmax(110px, auto)) !important;
+        gap: 18px !important;
+        padding: 20px 14px !important;
+    }
+}
