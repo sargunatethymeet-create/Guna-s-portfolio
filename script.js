@@ -1013,4 +1013,47 @@ observer.observe(skillsSection);  {     threshold: 0.25
 
     contact.appendChild(rocket);
 })();
+/* SKILLS TRAFFIC LIGHT SEQUENCE */
+document.addEventListener("DOMContentLoaded", function () {
 
+    const pressBtn = document.getElementById("skillPressBtn");
+
+    if (!pressBtn) return;
+
+    const lights = [
+        document.getElementById("skillRed"),
+        document.getElementById("skillYellow"),
+        document.getElementById("skillGreen")
+    ];
+
+    const cards = document.querySelectorAll(
+        "#skills [data-flip-card]"
+    );
+
+    const wait = ms =>
+        new Promise(resolve => setTimeout(resolve, ms));
+
+    pressBtn.addEventListener("click", async function () {
+
+        if (pressBtn.disabled) return;
+
+        pressBtn.disabled = true;
+
+        // RED → YELLOW → GREEN
+        for (const light of lights) {
+            light.classList.add("active");
+            await wait(700);
+            light.classList.remove("active");
+            await wait(250);
+        }
+
+        // Open six skill cards one by one
+        for (const card of cards) {
+            card.classList.add("skill-sequence-open");
+            await wait(450);
+        }
+
+        pressBtn.textContent = "COMPLETED";
+    });
+
+});
