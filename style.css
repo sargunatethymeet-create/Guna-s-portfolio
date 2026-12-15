@@ -7830,3 +7830,52 @@ main > section.quote-section {
     #skills .guna-treasure-map > [data-flip-card]:nth-of-type(5) { grid-area: 3 / 1 !important; }
     #skills .guna-treasure-map > [data-flip-card]:nth-of-type(6) { grid-area: 3 / 2 !important; }
 }
+/* MOBILE SKILLS: 2 - 2 - 2 CARD LAYOUT */
+@media (max-width: 700px) {
+
+  #skills .guna-treasure-map {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-rows: repeat(3, minmax(130px, auto)) !important;
+    gap: 18px 12px !important;
+    padding: 22px 14px !important;
+  }
+
+  #skills .guna-treasure-map > [data-flip-card] {
+    grid-column: auto !important;
+    grid-row: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  #skills .guna-treasure-map > [data-flip-card]:nth-of-type(1) {
+    grid-row: 1 !important;
+    grid-column: 1 !important;
+  }
+
+  #skills .guna-treasure-map > [data-flip-card]:nth-of-type(2) {
+    grid-row: 1 !important;
+    grid-column: 2 !important;
+  }
+
+  #skills .guna-treasure-map > [data-flip-card]:nth-of-type(3) {
+    grid-row: 2 !important;
+    grid-column: 1 !important;
+  }
+
+  #skills .guna-treasure-map > [data-flip-card]:nth-of-type(4) {
+    grid-row: 2 !important;
+    grid-column: 2 !important;
+  }
+
+  #skills .guna-treasure-map > [data-flip-card]:nth-of-type(5) {
+    grid-row: 3 !important;
+    grid-column: 1 !important;
+  }
+
+  #skills .guna-treasure-map > [data-flip-card]:nth-of-type(6) {
+    grid-row: 3 !important;
+    grid-column: 2 !important;
+  }
+}
+
