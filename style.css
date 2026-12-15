@@ -7800,3 +7800,33 @@ main > section.quote-section {
         height: 100% !important;
     }
 }
+/* FINAL MOBILE TREASURE MAP FIX */
+
+@media screen and (max-width: 700px) {
+
+    #skills .guna-treasure-map {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-rows: repeat(3, auto) !important;
+        grid-auto-rows: auto !important;
+        gap: 8px 10px !important;
+        padding: 12px 10px !important;
+        margin-bottom: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+    }
+
+    #skills .guna-treasure-map > [data-flip-card] {
+        grid-row: auto !important;
+        grid-column: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+    }
+
+    #skills .guna-treasure-map > [data-flip-card]:nth-of-type(1) { grid-area: 1 / 1 !important; }
+    #skills .guna-treasure-map > [data-flip-card]:nth-of-type(2) { grid-area: 1 / 2 !important; }
+    #skills .guna-treasure-map > [data-flip-card]:nth-of-type(3) { grid-area: 2 / 1 !important; }
+    #skills .guna-treasure-map > [data-flip-card]:nth-of-type(4) { grid-area: 2 / 2 !important; }
+    #skills .guna-treasure-map > [data-flip-card]:nth-of-type(5) { grid-area: 3 / 1 !important; }
+    #skills .guna-treasure-map > [data-flip-card]:nth-of-type(6) { grid-area: 3 / 2 !important; }
+}
