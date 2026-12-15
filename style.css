@@ -7896,3 +7896,14 @@ main > section.quote-section {
 #skills .guna-map-route {
     display: none !important;
 }
+/* SHOW ALL SIX SKILL CARDS */
+#skills .guna-treasure-map > [data-flip-card] {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+}
+
+/* REMOVE ONLY THE WOODEN SCROLL ROLLER */
+#skills .guna-treasure-map::after {
+    display: none !important;
+}
