@@ -7878,4 +7878,18 @@ main > section.quote-section {
     grid-column: 2 !important;
   }
 }
+@media (max-width: 700px) {
+  #skills .guna-treasure-map {
+    background: none !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  #skills .guna-treasure-map::before,
+  #skills .guna-treasure-map::after {
+    display: none !important;
+    content: none !important;
+  }
+}
 
