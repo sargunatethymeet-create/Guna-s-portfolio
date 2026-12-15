@@ -114,6 +114,82 @@
         transition: none !important;
       }
     }
+    
+/* ===== FBGA GOLD ANIMATION THEME ===== */
+
+body.project-page {
+    background-color: #080b0e !important;
+    color: #f5ead5;
+}
+
+/* Golden ambient background */
+.ambient {
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(212, 166, 75, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(212, 166, 75, 0.10),
+            transparent 38%
+        );
+    animation: fbgaAmbientGlow 7s ease-in-out infinite alternate;
+}
+
+/* Hero entrance animation */
+.hero {
+    animation: fbgaHeroEnter 1.2s ease-out both;
+}
+
+/* Gold network packet animation */
+.packet {
+    filter: drop-shadow(0 0 6px #d6ad60);
+    animation: fbgaPacketGlow 1.8s ease-in-out infinite alternate;
+}
+
+.packet-a { animation-delay: 0s; }
+.packet-b { animation-delay: 0.4s; }
+.packet-c { animation-delay: 0.8s; }
+.packet-d { animation-delay: 1.2s; }
+
+/* Gold ambient movement */
+@keyframes fbgaAmbientGlow {
+    from {
+        opacity: 0.55;
+        transform: scale(1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+/* Hero smooth entrance */
+@keyframes fbgaHeroEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Network glow animation */
+@keyframes fbgaPacketGlow {
+    from {
+        opacity: 0.45;
+        filter: drop-shadow(0 0 3px #b88938);
+    }
+    to {
+        opacity: 1;
+        filter: drop-shadow(0 0 12px #ffda85);
+    }
+}
+
   </style>
 </head>
 <body class="project-page js-reveal">
