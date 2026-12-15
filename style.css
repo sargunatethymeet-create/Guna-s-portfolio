@@ -7896,3 +7896,109 @@ main > section.quote-section {
 #skills .guna-map-route {
     display: none !important;
 }
+/* SKILLS TRAFFIC LIGHT START */
+.skill-start-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin: 25px auto 35px;
+}
+
+.traffic-lights {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    border: 1px solid var(--gold);
+    border-radius: 40px;
+    background: #171512;
+}
+
+.traffic-light {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    opacity: .25;
+    box-shadow: none;
+    transition: .25s;
+}
+
+.traffic-light.red { background: #ff3030; }
+.traffic-light.yellow { background: #ffd42a; }
+.traffic-light.green { background: #27df69; }
+
+.traffic-light.active {
+    opacity: 1;
+}
+
+.traffic-light.red.active {
+    box-shadow: 0 0 18px #ff3030;
+}
+
+.traffic-light.yellow.active {
+    box-shadow: 0 0 18px #ffd42a;
+}
+
+.traffic-light.green.active {
+    box-shadow: 0 0 18px #27df69;
+}
+
+#skillPressBtn {
+    padding: 15px 32px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #c5a45c, #a57c2d);
+    color: white;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(197,164,92,.25);
+}
+
+#skillPressBtn:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+/* Hide cards until PRESS sequence completes */
+#skills .skill-card:not(.skill-sequence-open) {
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+#skills .skill-card.skill-sequence-open {
+    visibility: visible !important;
+    animation: skillCardOpen .7s ease forwards;
+}
+
+@keyframes skillCardOpen {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@media (max-width: 600px) {
+    .skill-start-control {
+        gap: 10px;
+    }
+
+    .traffic-lights {
+        gap: 9px;
+        padding: 10px 13px;
+    }
+
+    .traffic-light {
+        width: 15px;
+        height: 15px;
+    }
+
+    #skillPressBtn {
+        padding: 13px 22px;
+    }
+}
