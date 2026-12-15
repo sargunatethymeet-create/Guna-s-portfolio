@@ -7892,4 +7892,7 @@ main > section.quote-section {
     content: none !important;
   }
 }
-
+/* Remove only the dotted gold route */
+#skills .guna-map-route {
+    display: none !important;
+}
